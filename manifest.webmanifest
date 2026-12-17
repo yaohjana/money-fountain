@@ -1,0 +1,18 @@
+{
+  "id": "./moneymoney.html",
+  "name": "金錢噴泉",
+  "short_name": "金錢噴泉",
+  "description": "看見每秒進帳，探索財富階梯，記錄收入與願望，每天抽一則理財錦囊。",
+  "lang": "zh-Hant-TW",
+  "start_url": "./moneymoney.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080f1b",
+  "theme_color": "#0a1422",
+  "categories": ["finance", "lifestyle"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

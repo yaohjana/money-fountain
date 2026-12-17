@@ -1175,6 +1175,100 @@
       .top-actions .tool { min-width: 33px; }
       html:lang(en) .top-inner .brand { font-size: 14px; }
     }
+    .ladder-heading, .studio-row, .life-intro, .life-idea h3, .life-guard, .toggle-inline, .life-choices {
+      display: flex; align-items: center; gap: 9px;
+    }
+    .ladder-heading { justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
+    .ladder-heading .page-title { margin: 0; }
+    #toStudio { min-height: 36px; padding: 0 12px; color: var(--gold); font-size: 14px; }
+    .life-check.card {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px 24px;
+      background: linear-gradient(115deg,#122c35,#101e30 56%,#192636); border-color: #2d505b;
+    }
+    .life-intro { color: var(--aqua); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    #lifeLevel { padding: 2px 9px; border-radius: 8px; background: #58e4c01a; letter-spacing: .06em; }
+    #lifeQuestion, #lifeTip { font-size: 15px; color: #d3e2ef; margin: 7px 0 0; line-height: 1.65; }
+    .life-choices { flex-wrap: wrap; margin-top: 13px; gap: 7px; }
+    .life-choices button, #matchScene, #keepLife {
+      min-height: 37px; padding: 6px 13px; font-size: 14px; border-radius: 22px;
+      background: #0b1b2c; color: #d1dfee; border: 1px solid #36536a;
+    }
+    .life-choices button:hover, #matchScene:hover, #keepLife:hover { border-color: var(--aqua); }
+    .life-choices button[aria-pressed=true], #matchScene[aria-pressed=true], #keepLife[aria-pressed=true] {
+      background: #58e4c016; color: #86f4d9; border-color: #58e4c095;
+    }
+    .life-idea { padding: 16px 18px; background: #091727b3; border-radius: 15px; align-content: center; }
+    .life-idea h3, .studio-row h3 { color: var(--gold); margin: 0; font-size: 16px; }
+    #keepLife { margin-top: 12px; color: var(--gold); font-size: 13px; }
+    .life-check .life-guard { grid-column: 1/-1; color: #a5bcd0; font-size: 13px; align-items: flex-start; }
+    .life-guard .icon { margin-top: 2px; }
+    .card-studio {
+      display: grid; grid-template-columns: minmax(235px, .85fr) minmax(0,1.65fr);
+      column-gap: clamp(16px,3vw,38px); row-gap: 14px; align-items: center;
+      background: linear-gradient(115deg,#122033,#0e1a2a);
+    }
+    .studio-heading { grid-column: 2; align-self: end; }
+    .card-figure { grid-row: 1/3; grid-column: 1; text-align: center; }
+    #ladderPreview {
+      width: min(100%,336px); height: auto; aspect-ratio: 2/3; display: block; margin-inline: auto;
+      background: #091525; border-radius: 15px; box-shadow: 0 14px 38px #03091485; outline: 1px solid #425164;
+    }
+    .card-size { display: block; color: #8ca4bb; font-size: 11px; letter-spacing: .13em; margin-top: 10px; }
+    .card-editor { min-width: 0; align-self: start; }
+    .studio-row { flex-wrap: wrap; }
+    #cardChoice { font-weight: 600; font-size: 14px; color: #c5d6e9; }
+    #matchScene { font-size: 13px; margin-left: auto; }
+    #cardScenes { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 10px 0 14px; }
+    #cardScenes button {
+      position: relative; min-width: 0; border-radius: 11px; height: clamp(63px,6.3vw,84px);
+      background: #0b1627 center 43% / cover no-repeat; background-image: var(--scenery);
+      box-shadow: inset 0 0 0 1px #89a3c54a; overflow: hidden;
+    }
+    #cardScenes button span {
+      position: absolute; inset: auto 0 0; padding: 12px 2px 4px; font-size: 12px; color: white;
+      background: linear-gradient(transparent,#040d1deb 67%); text-shadow: 0 1px 2px #000; line-height: 1.25;
+    }
+    #cardScenes .icon { width: 31px; height: 31px; color: var(--gold); margin-bottom: 13px; }
+    #cardScenes button:hover { box-shadow: inset 0 0 0 2px #b7d8fa; }
+    #cardScenes button[aria-pressed=true] { outline: 2px solid var(--gold); outline-offset: 1px; }
+    #cardScenes button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+    #cardScenes button[aria-pressed=true]::after {
+      content: '✓'; position: absolute; right: 4px; top: 4px; display: grid; place-items: center;
+      width: 19px; height: 19px; font: bold 13px Arial,sans-serif; background: var(--gold); border-radius: 50%; color: #1c1b16;
+    }
+    .toggle-inline { font-size: 14px; width: fit-content; cursor: pointer; color: #d0deee; }
+    .toggle-inline input { width: 18px; height: 18px; margin: 0; }
+    .card-studio .share-actions { margin-top: 14px; }
+    .card-studio button:disabled { opacity: .6; cursor: progress; }
+    #cardStatus { margin-top: 10px; color: #f3d595; font-size: 13px; }
+    @media(max-width: 740px) {
+      .life-check.card, .card-studio { grid-template-columns: minmax(0,1fr); gap: 12px; }
+      .life-idea { padding: 13px; }
+      .life-choices button { font-size: 13px; padding-inline: 10px; }
+      .studio-heading, .card-figure { grid-area: auto; }
+      #ladderPreview { width: min(65%,230px); }
+      #cardScenes button { height: 58px; }
+      .studio-row { gap: 5px 9px; }
+      .card-studio #matchScene { padding-inline: 10px; }
+      .share-actions button { flex: 1 0 auto; max-width: 100%; }
+    }
+    @media(max-width: 520px) {
+      #cardScenes button { height: 49px; }
+      #cardScenes button span { display: none; }
+      #cardScenes .icon { margin-bottom: 0; width: 26px; height: 26px; }
+      .life-choices button { flex: 1 0 auto; }
+    }
+    .level-guide {
+      padding: 16px 18px; margin-top: 17px; background: #0b1829; border-radius: 12px;
+      border-inline-start: 3px solid var(--gold); color: #d1dfec;
+    }
+    .level-guide h3 { color: var(--gold); font-size: 19px; margin: 4px 0; }
+    .level-guide p { font-size: 15px; line-height: 1.65; }
+    .level-guide small { color: #a3b6cd; }
+    .guide-credit { display: flex; flex-wrap: wrap; gap: 5px 12px; color: var(--muted); font-size: 13px; margin-top: 16px; }
+    .guide-credit a { color: #bfdbf4; }
+    #seeGrowth { font-size: 14px; color: var(--gold); margin-top: 10px; }
+    #cardStudio, #stairDetail { scroll-margin-top: 14px; }
   </style>
 </head>
 <body>
@@ -1374,7 +1468,10 @@
       </footer>
     </section>
     <section class="view" id="view-ladder" data-view="ladder" role="tabpanel" aria-labelledby="tab-ladder" hidden>
-      <h2 class="page-title"><svg aria-hidden="true" class="icon"><use href="#i-ladder"/></svg>財富階梯</h2>
+      <div class="ladder-heading">
+        <h2 class="page-title"><svg aria-hidden="true" class="icon"><use href="#i-ladder"/></svg>財富階梯</h2>
+        <button type="button" class="btn-ghost" id="toStudio"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>製作小卡</button>
+      </div>
       <p class="page-lead">六階門檻參考 Nick Maggiulli《財富階梯》，以新台幣估算。輸入淨資產，或點選階梯查看各階段的生活與理財課題。</p>
 
       <div class="ladder-hero">
@@ -1410,9 +1507,31 @@
             </div>
             <div class="thin"><i id="lvBar"></i></div>
             <p class="sub" id="lvGapText"></p>
+            <button type="button" class="flat" id="seeGrowth">這一階如何累積財富<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
           </div>
         </article>
       </div>
+
+      <article class="card life-check" aria-labelledby="lifeHeading">
+        <div>
+          <div class="life-intro"><span id="lifeLevel"></span><span>生活檢視</span></div>
+          <h2 id="lifeHeading">財富上了階，生活也跟上了嗎？</h2>
+          <p id="lifeQuestion"></p>
+          <div class="life-choices" role="group" aria-labelledby="lifeQuestion">
+            <button type="button" data-life="hesitate" aria-pressed="false">常常捨不得</button>
+            <button type="button" data-life="tight" aria-pressed="false">手頭還是緊</button>
+            <button type="button" data-life="content" aria-pressed="false">現在很滿意</button>
+          </div>
+        </div>
+        <div class="life-idea">
+          <div aria-live="polite" aria-atomic="true">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span id="lifeTitle"></span></h3>
+            <p id="lifeTip"></p>
+          </div>
+          <button type="button" id="keepLife" aria-pressed="false" hidden></button>
+        </div>
+        <p class="life-guard"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>淨資產可能包含自住房。先留足生活費、還款和預備金，再決定要不要花錢。</span></p>
+      </article>
 
       <div class="stairs" id="stairsGrid" role="group" aria-label="財富階梯六個等級"></div>
       <p class="stairs-note" id="stairsNote">戶數依行政院主計總處「110 年底家庭財富分配」十分位門檻推估（全台約 892 萬經濟家戶）。含自用住宅淨值；第 4–6 階尾端為帕累托外推。個人單身戶與三代同堂不可直接互比。</p>
@@ -1424,6 +1543,11 @@
           <span class="sub" id="detailRange"></span>
         </div>
         <p class="hint" id="detailHh" style="margin: 8px 0 0;"></p>
+        <div class="level-guide" aria-live="polite">
+          <small>這一階如何累積財富</small>
+          <h3 id="growthFocus" tabindex="-1"></h3>
+          <p id="growthMethod"></p>
+        </div>
         <div class="stair-detail-grid">
           <div class="detail-box">
             <p class="k">台灣生活自由度</p>
@@ -1434,9 +1558,14 @@
             <p id="detailProblem"></p>
           </div>
           <div class="detail-box">
-            <p class="k">台灣實戰換檔錦囊</p>
+            <p class="k">本週練習</p>
             <p id="detailAction"></p>
           </div>
+        </div>
+        <div class="guide-credit">
+          <span>依《財富階梯》整理，台灣情境與本週練習為本站示例。</span>
+          <a href="https://rationalreminder.ca/podcast/376" target="_blank" rel="noopener noreferrer">作者訪談</a>
+          <a href="https://www.kingstone.com.tw/basic/2015630841662/" target="_blank" rel="noopener noreferrer">中文版書介</a>
         </div>
       </article>
 
@@ -1474,20 +1603,33 @@
         </article>
       </div>
 
-      <div class="share-bar">
-        <div>
-          <strong>把你的財富階梯做成小卡</strong>
-          <p class="sub">適合分享到 Threads、IG 限動或 LINE 群組，預設隱藏真實金額。</p>
+      <section class="card card-studio" id="cardStudio" aria-labelledby="cardHeading">
+        <div class="studio-heading">
+          <h2 id="cardHeading" tabindex="-1">把你的財富階梯做成小卡</h2>
+          <p class="sub">選一幅喜歡的意象，預覽後再下載。生活檢視的回答不會放進小卡。</p>
         </div>
-        <div class="share-actions">
+        <div class="card-figure">
+          <canvas id="ladderPreview" width="1080" height="1620" role="img" aria-label="財富階梯小卡預覽"></canvas>
+          <span class="card-size">PNG · 1080 × 1620</span>
+        </div>
+        <div class="card-editor">
+          <div class="studio-row">
+            <h3 id="artHeading">財富意象</h3>
+            <span id="cardChoice" aria-live="polite"></span>
+            <button type="button" id="matchScene" aria-pressed="true">跟隨首頁</button>
+          </div>
+          <div id="cardScenes" role="group" aria-labelledby="artHeading"></div>
           <label class="toggle-inline">
             <input type="checkbox" id="privacyCardToggle" checked>
             隱私遮罩（不顯示實際金額）
           </label>
-          <button type="button" class="btn-ghost" id="copyShareText">複製文字</button>
-          <button type="button" class="btn-primary" id="downloadCard">下載分享小卡 PNG</button>
+          <div class="share-actions">
+            <button type="button" class="btn-primary" id="downloadCard" disabled><svg class="icon" aria-hidden="true"><use href="#i-install"/></svg>下載分享小卡 PNG</button>
+            <button type="button" class="btn-ghost" id="copyShareText">複製文字</button>
+          </div>
+          <p id="cardStatus" role="status" hidden></p>
         </div>
-      </div>
+      </section>
     </section>
 
     <section class="view" id="view-income" data-view="income" role="tabpanel" aria-labelledby="tab-income" hidden>
@@ -1731,6 +1873,7 @@
   </div>
 
   <script src="./assets/languages.js"></script>
+  <script src="./assets/ladder-studio.js"></script>
   <script>
     'use strict';
 
@@ -1809,7 +1952,7 @@
       register(Object.values(SCENES),['name','aria','caption']);
       register(Object.values(FORTUNE_READING),[0]);
       register(FORTUNES,['topic','quote','action']);
-      register(LADDER_LEVELS,['name','short','freedom','problem','action']);
+      register(LADDER_LEVELS,['name','short','freedom','problem','growthFocus','growthMethod','action']);
       register(DAILY_UNLOCKS,['name']);
       register(TW.groups,['name']);
       register([...TW.ages,...TW.sexes],['label']);
@@ -2213,7 +2356,9 @@
         max: 320000,
         freedom: '正在累積第一桶安全氣囊。每一筆突發帳單（機車維修、罰單）都很有感，先把現金流穩住最重要。',
         problem: '流動性不足與高利負債風險。這階段最怕為了求快去借錢投資或陷入分期卡循。',
-        action: '建立 3–6 個月緊急預備金放高利活存、優先清掉利率 > 5% 的債務，把心力放在提升本業薪資。'
+        growthFocus: '穩住收入，存下應急金',
+        growthMethod: '若日常開銷已經很省，先找收入缺口。看看能否爭取穩定工時、找到待遇更好的工作，或運用可取得的支援，逐步留一筆應急金。',
+        action: '列出下次領薪前的帳單和現金，再找一個能增加穩定收入的機會，了解實際工時和薪資。'
       },
       {
         level: 2,
@@ -2223,7 +2368,9 @@
         max: 3200000,
         freedom: '逛全聯、好市多或超商買鮮奶水果、手搖飲加料不用猶豫，也不必非得等即期品 65 折貼紙。',
         problem: '單靠省錢天花板太低，容易陷入「很努力省卻存很慢」的疲勞期。',
-        action: '開源 > 節流！透過技能升級、跳槽、副業拉高主動收入，同時每月定期定額大盤／市值型 ETF 啟動複利。'
+        growthFocus: '培養能提高收入的技能',
+        growthMethod: '把學習和工作機會連起來。先看雇主或客戶願意為哪種能力付費，再衡量進修成本、時間與可能增加的收入。',
+        action: '找三個想轉任的職缺，圈出共同要求的一項技能，先用免費資源完成一個小作品。'
       },
       {
         level: 3,
@@ -2233,7 +2380,9 @@
         max: 32000000,
         freedom: '想吃屋馬、饗饗、無菜單日料或請家人吃頓好料，看菜單只看想吃什麼，不再先瞄右邊價格。',
         problem: '資產配置與情緒紀律。這階段市場一天波動可能超過你半個月薪水，過度單押或頻繁進出最傷複利。',
-        action: '做好股債／房產資產配置、善用勞退自提 6% 節稅，讓資產複利自然把你推向下一階。'
+        growthFocus: '分散投資，長期累積',
+        growthMethod: '收入和儲蓄仍是基礎。把近期要用的錢分開，再思考如何分散長期投資，讓資產有時間成長，也預留承受虧損的空間。',
+        action: '把存款、房產和投資列成一張表，看看資產是否過度集中在一間公司或一棟房子。'
       },
       {
         level: 4,
@@ -2243,7 +2392,9 @@
         max: 320000000,
         freedom: '飛日本歐洲說走就走、升等商務艙或挑好飯店不必心疼，擁有高度的時間與工作選擇權。',
         problem: '資產過度集中（如單一科技股或高槓桿房產）與稅務效率，以及界定屬於自己的「夠了」。',
-        action: '分散單一標的風險、規劃股利所得稅與海外所得基本稅額，開始把部分金錢換回健康與珍貴時間。'
+        growthFocus: '評估創業與持股機會',
+        growthMethod: '若仍想大幅增加資產，創業或參與成長型企業的股權是一條路，也伴隨失敗與集中的風險。若目前已足夠，維持現況也很好。',
+        action: '有創業想法嗎？先訪談三位可能付費的客戶，寫下能承受的時間與金錢損失上限。'
       },
       {
         level: 5,
@@ -2253,7 +2404,9 @@
         max: 3200000000,
         freedom: '大安森林公園第一排、信義計畫區或海景宅，挑房子只看喜不喜歡與生活品質，不看房貸成數。',
         problem: '資產保護、家族治理與跨世代傳承，避免財富因稅務或糾紛縮水。',
-        action: '善用生前贈與免稅額、遺產稅規劃與信託架構，將核心精力投入熱愛的事與家庭陪伴。'
+        growthFocus: '先分散風險，再評估擴張',
+        growthMethod: '若家庭財富大多來自同一家公司，先評估分散風險和保留現金的方式。想繼續擴張時，再考慮如何靠團隊和流程服務更多客戶。',
+        action: '假設最大一筆收入中斷，算算手邊現金能支應家庭和事業多久，列出要先處理的風險。'
       },
       {
         level: 6,
@@ -2263,7 +2416,9 @@
         max: Infinity,
         freedom: '足以資助一座圖書館、成立基金會或扶植台灣新創產業，用資本形塑你相信的未來。',
         problem: '如何讓龐大資源產生長遠且正向的社會影響力，同時維持治理透明與永續。',
-        action: '建立家族辦公室或公益信託，把焦點放在教育、環境、文化或社會創新的長期遺產。'
+        growthFocus: '守住成果，安排傳承',
+        growthMethod: '此時可以把重點轉向保護已累積的資產。釐清重大風險、決策責任，以及希望財富為家人和社會帶來什麼改變。',
+        action: '寫下一件想長期支持的事，和家人討論誰來負責、多久檢視一次，以及何時需要專業協助。'
       }
     ];
 
@@ -2964,6 +3119,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'stair';
+        btn.setAttribute('aria-controls','stairDetail');
         btn.dataset.lv = String(lv.level);
         btn.style.minHeight = `${heights[idx]}px`;
         const rangeText = lv.level === 1 ? '< '+compactPrice(lv.max) : compactPrice(lv.min)+'+';
@@ -2973,6 +3129,7 @@
           renderStairDetail();
           document.querySelectorAll('.stair').forEach((node) => {
             node.classList.toggle('selected', Number(node.dataset.lv) === selectedLadderLv);
+            node.setAttribute('aria-pressed',String(Number(node.dataset.lv) === selectedLadderLv));
           });
         });
         grid.appendChild(btn);
@@ -2993,11 +3150,14 @@
       setText($('detailFreedom'), lv.freedom);
       setText($('detailProblem'), lv.problem);
       setText($('detailAction'), lv.action);
+      setText($('growthFocus'), lv.growthFocus);
+      setText($('growthMethod'), lv.growthMethod);
     }
 
     function renderLadder() {
       const nw = state.netWorth;
       const cur = levelOfNetWorth(nw);
+      ladderStudio.render(cur);
       const dailyFree = Math.max(0, nw * 0.0001);
       const filter1Pct = Math.max(0, nw * 0.01);
 
@@ -3037,6 +3197,7 @@
         node.classList.toggle('current', lvNum === cur.level);
         node.classList.toggle('reached', lvNum < cur.level);
         node.classList.toggle('selected', lvNum === selectedLadderLv);
+        node.setAttribute('aria-pressed',String(lvNum === selectedLadderLv));
         const existingTag = node.querySelector('.stair-here');
         if (lvNum === cur.level && !existingTag) {
           const tag = document.createElement('span');
@@ -3509,116 +3670,6 @@
         ? tr("今日 0.01% 無痛解鎖：{0}", topItem)
         : tr("今日 0.01% 無痛消費額度：{0} 元（已解鎖：{1}）", amountNumber(dailyFree), topItem);
       return tr("🪜 我的台灣《財富階梯》定位\n{0}\n{1}\n💡 這階段課題：{2}\n#財富階梯 #金錢噴泉 #台灣理財", nwLine, dailyLine, cur.action);
-    }
-
-    function downloadShareCard() {
-      const cur = levelOfNetWorth(state.netWorth);
-      const dailyFree = Math.max(0, state.netWorth * 0.0001);
-      const unlocked = DAILY_UNLOCKS.filter((u) => dailyFree >= u.cost);
-      const topItem = unlocked.length ? `${unlocked[unlocked.length - 1].name}（${unlocked[unlocked.length - 1].tag}）` : tr("正在累積安全氣囊");
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 720;
-      canvas.height = 1080;
-      const ctx = canvas.getContext('2d');
-
-      const bg = ctx.createLinearGradient(0, 0, 720, 1080);
-      bg.addColorStop(0, '#07131f');
-      bg.addColorStop(0.55, '#0e253b');
-      bg.addColorStop(1, '#07131f');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, 720, 1080);
-
-      const glow = ctx.createRadialGradient(360, 260, 20, 360, 260, 360);
-      glow.addColorStop(0, 'rgba(255, 200, 87, 0.24)');
-      glow.addColorStop(1, 'rgba(255, 200, 87, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, 720, 720);
-
-      ctx.strokeStyle = 'rgba(255, 200, 87, 0.45)';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(36, 36, 648, 1008);
-
-      ctx.fillStyle = '#9fb4c9';
-      ctx.font = 'bold 24px "Microsoft JhengHei", "PingFang TC", sans-serif';
-      ctx.fillText(tr("財富階梯 · 金錢噴泉（台灣版）"), 72, 102, 576);
-
-      ctx.fillStyle = '#ffc857';
-      ctx.font = '900 40px "Microsoft JhengHei", "PingFang TC", sans-serif';
-      ctx.fillText(`LEVEL ${cur.level}`, 72, 180);
-
-      ctx.fillStyle = '#fff7e2';
-      ctx.font = '900 62px "Microsoft JhengHei", "PingFang TC", sans-serif';
-      ctx.fillText(cur.name, 72, 256, 576);
-
-      ctx.fillStyle = '#3ee0c5';
-      ctx.font = 'bold 26px "Microsoft JhengHei", "PingFang TC", sans-serif';
-      ctx.fillText(state.privacyCard ? tr("區間：") + cur.rangeLabel : tr("目前淨資產：{0}", formatCompactTW(state.netWorth)), 72, 314, 576);
-
-      // Draw 6-step mini staircase
-      for (let i = 0; i < 6; i += 1) {
-        const bw = 88;
-        const bh = 55 + i * 32;
-        const bx = 72 + i * 98;
-        const by = 590 - bh;
-        ctx.fillStyle = (i + 1 === cur.level)
-          ? '#ffc857'
-          : (i + 1 < cur.level ? 'rgba(62, 224, 197, 0.55)' : 'rgba(255, 255, 255, 0.12)');
-        ctx.fillRect(bx, by, bw, bh);
-        ctx.fillStyle = (i + 1 === cur.level) ? '#3a2504' : '#e8f1fb';
-        ctx.font = '900 20px "Microsoft JhengHei", sans-serif';
-        ctx.fillText(`Lv.${i + 1}`, bx + 20, by + 32);
-      }
-
-      // 0.01% Rule Box
-      ctx.fillStyle = 'rgba(6, 16, 24, 0.72)';
-      ctx.fillRect(72, 636, 576, 165);
-      ctx.strokeStyle = 'rgba(62, 224, 197, 0.5)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(72, 636, 576, 165);
-
-      ctx.fillStyle = '#3ee0c5';
-      ctx.font = 'bold 22px "Microsoft JhengHei", sans-serif';
-      ctx.fillText(tr("0.01% 每日無痛消費法則"), 100, 682, 576);
-
-      ctx.fillStyle = '#ffe7ad';
-      ctx.font = '900 40px "Microsoft JhengHei", sans-serif';
-      ctx.fillText(state.privacyCard ? tr("已解鎖：{0}", topItem) : tr("每日 {0} 元無痛額度", amountNumber(dailyFree)), 100, 742, 520);
-
-      ctx.fillStyle = '#c8daec';
-      ctx.font = 'bold 20px "Microsoft JhengHei", sans-serif';
-      ctx.fillText(state.privacyCard ? tr("（已啟用隱私遮罩，不暴露實際身家）") : tr("最高已解鎖：{0}", topItem), 100, 782, 520);
-
-      // Action tip wrapped
-      ctx.fillStyle = '#ffc857';
-      ctx.font = 'bold 22px "Microsoft JhengHei", sans-serif';
-      ctx.fillText(tr("本階段台灣實戰錦囊"), 72, 858);
-
-      ctx.fillStyle = '#e8f1fb';
-      ctx.font = '24px "Microsoft JhengHei", sans-serif';
-      const tip = cur.action;
-      const units = locale === 'en' ? tip.match(/\S+\s*/g) : Array.from(tip);
-      let rows = [];
-      for (let size = 24; size >= 14; size--) {
-        ctx.font = size + 'px "Microsoft JhengHei", sans-serif';
-        rows = [''];
-        for (const unit of units) {
-          if (ctx.measureText(rows.at(-1) + unit).width > 576) rows.push(unit);
-          else rows[rows.length - 1] += unit;
-        }
-        if (rows.length <= 3) break;
-      }
-      rows.forEach((line,i) => ctx.fillText(line,72,900+i*36,576));
-
-      ctx.fillStyle = '#7f96ad';
-      ctx.font = '18px "Microsoft JhengHei", sans-serif';
-      ctx.fillText(tr("參考 Nick Maggiulli《財富階梯》· 財富階梯金錢噴泉 App"), 72, 1012, 576);
-
-      const link = document.createElement('a');
-      link.download = `wealth-ladder-lv${cur.level}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      toast(tr("已下載你的財富階梯分享小卡 PNG！"));
     }
 
     function formatInt(n) {
@@ -5363,6 +5414,7 @@
         view.hidden = view.dataset.view !== name;
       });
       tick();
+      if (name === 'ladder') ladderStudio.render(levelOfNetWorth(state.netWorth));
       if (name !== 'fountain') {
         clearGains();
         resetSceneFx();
@@ -5666,6 +5718,13 @@
       buildStairs();
       $('saveRateSlider').value = String(state.saveRate);
       $('returnRateSlider').value = String(state.returnRate);
+      ladderStudio.bind();
+      $('seeGrowth').onclick = () => {
+        const lv = levelOfNetWorth(state.netWorth).level;
+        $('stairsGrid').querySelector('[data-lv="'+lv+'"]').click();
+        $('growthFocus').focus({preventScroll:true});
+        $('stairDetail').scrollIntoView({block:'start',behavior:reduceMotion ? 'instant' : 'smooth'});
+      };
       $('privacyCardToggle').checked = state.privacyCard;
       selectedLadderLv = levelOfNetWorth(state.netWorth).level;
       bindFortunes();
@@ -5742,8 +5801,8 @@
       $('privacyCardToggle').addEventListener('change', () => {
         state.privacyCard = $('privacyCardToggle').checked;
         save();
+        ladderStudio.render(levelOfNetWorth(state.netWorth));
       });
-      $('downloadCard').addEventListener('click', downloadShareCard);
       $('copyShareText').addEventListener('click', async () => {
         const text = buildShareText();
         try {

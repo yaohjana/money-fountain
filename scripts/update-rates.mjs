@@ -37,7 +37,12 @@ async function getQuote() {
       redirect: 'error', signal: controller.signal
     });
     if (!response.ok) throw new Error('No quote');
-    return parseTable(await response.text(), response.headers.get('Content-Disposition'));
+    const body = await response.text();
+    const type = response.headers.get('Content-Type');
+    const format = body.match(/<title[^>]*>([^<]{1,90})<\/title>/i)?.[1] ||
+      body.trim().slice(0,60).replace(/\s+/g,' ');
+    console.log('Bank response:', type, format);
+    return parseTable(body, response.headers.get('Content-Disposition'));
   } finally {
     clearTimeout(timeout);
   }

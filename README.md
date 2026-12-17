@@ -6,11 +6,37 @@
 
 輸入主動與被動年收入，就能看到每秒累積的金額。選一個喜歡的場景，讓金幣按時間出現，或在每累積新台幣 1 元時跳出。
 
-- 15 種場景與 240 則理財錦囊，另有財富階梯、收支紀錄與願望進度。
+- 15 種場景與 408 則理財錦囊，另有財富階梯、收支紀錄與願望進度。
 - 支援繁體中文、簡體中文、英文、日文與韓文。切換語言只會改變介面文字和數字格式，金額維持新台幣。
 - 在「財富階梯」檢視目前的生活習慣，選擇一個本週行動。點選其他階梯可探索該階段的財富成長方法，不會改變你的淨資產。
 - 點「製作小卡」選用 15 款意象或經典階梯，預覽並下載 1080 × 1620 的 PNG。小卡預設隱藏實際淨資產，仍會顯示財富等級和解鎖項目。生活檢視的回答不會分享到小卡。
 - 用手機或電腦開啟網站，點「安裝」依瀏覽器指引操作。首次連線並完成快取後可離線開啟。
+
+## 今日錦囊
+
+「看解籤」會打開目前這一則，「搖一搖」才會換一則。每輪會輪流抽取各主題，抽完整副才重新洗牌。切換語言和做小卡都會保留當前錦囊。
+
+第 001–240 則沿用原有內容與延伸閱讀。第 241–408 則有 12 組，每組 14 則。以下列出參考的原典段落、書介和目錄。金句是本站依主題改寫的短句，行動建議是另行設計的練習。卡面標註「觀念改寫」，點選解籤視窗下方的書名可連到參考資料。
+
+| 籤號 | 參考作品 | 主題 |
+| --- | --- | --- |
+| 241–254 | 《塔木德》Bava Metzia [42a](https://www.sefaria.org/Bava_Metzia.42a)、[58b](https://www.sefaria.org/Bava_Metzia.58b) | 分配與誠信 |
+| 255–268 | 班傑明．葛拉漢、戴維．多德[《證券分析》](https://www.mheducation.com/highered/mhp/product/security-analysis-seventh-edition.html) | 讀懂財報 |
+| 269–282 | 班傑明．葛拉漢[《智慧型股票投資人》](https://www.kingstone.com.tw/basic/2014941423161/) | 安全邊際 |
+| 283–296 | 菲利普．費雪[《非常潛力股》](https://www.wiley.com/en-us/shop/general-finance-investments/common-stocks-and-uncommon-profits-and-other-writings-2nd-edition-p-9781119143130) | 企業訪查 |
+| 297–310 | 霍華．馬克斯[《投資最重要的事》](https://cup.columbia.edu/book/the-most-important-thing/9780231527095/) | 風險與週期 |
+| 311–324 | 查理．蒙格[《窮查理的普通常識》](https://stripe.press/poor-charlies-almanack/book) | 多元思考 |
+| 325–338 | 摩根．豪瑟[《致富心態》](https://www.harriman-house.com/authors/morgan-housel/the-psychology-of-money/9780857197696) | 知足與餘裕 |
+| 339–352 | 摩根．豪瑟[《花錢的藝術》](https://www.penguinrandomhouse.com/books/741239/the-art-of-spending-money-by-morgan-housel/)（[台灣版](https://www.crown.com.tw/view.aspx?bc=423024)） | 花得值得 |
+| 353–366 | 羅伯特．清崎[《富爸爸窮爸爸》](https://richdad.com/products/books/rich-dad-poor-dad/) | 現金流向 |
+| 367–380 | 丹．艾瑞利、傑夫．克萊斯勒[《金錢心理學》](https://www.kingstone.com.tw/basic/2015630826768/) | 消費偏誤 |
+| 381–394 | 柏登．麥基爾[《漫步華爾街》](https://wwnorton.co.uk/books/9781324035435-a-random-walk-down-wall-street-04e7966c-6f5e-469f-a62e-69352a44ab82) | 市場與泡沫 |
+| 395–408 | 約翰．柏格[《約翰柏格投資常識》](https://www.wiley.com/en-us/the-little-book-of-common-sense-investing-the-only-way-to-guarantee-your-fair-share-of-stock-market-returns-updated-and-revised-p-9781119404514)（[台灣版](https://www.books.com.tw/products/0010811103)） | 指數與成本 |
+
+點首頁的「小卡」或解籤視窗的「製作小卡」，可挑選 15 款插畫或省墨版，選擇是否附上行動建議，下載 1800 × 1200 PNG 或直接列印。列印請選 A4 直向、100% 原始尺寸並關閉頁首與頁尾。
+
+- **桌立折卡**沿實線剪下，順虛線向後折，把底座的黏貼處貼在背面內側。背面可以手寫。
+- **平面小卡**沿四角標記裁切，成品為 15 × 10 公分。
 
 ## 財富階梯
 
@@ -23,7 +49,7 @@
 ## 維護網站
 
 1. 在專案根目錄執行 `python -m http.server 8080 --bind 127.0.0.1`，開啟 [本機預覽](http://127.0.0.1:8080/)。
-2. 主要頁面是 `moneymoney.html`，語言檔在 `assets/languages.js`，生活檢視和小卡繪製在 `assets/ladder-studio.js`。更動程式、插畫或音樂時，一併調高 `sw.js` 的快取版本。網頁版使用原始 PNG，直接開啟本機 HTML 時則由 `assets/local-card-art.js` 提供插畫的 WebP 副本，供瀏覽器匯出小卡。
+2. 主要頁面是 `moneymoney.html`，語言檔在 `assets/languages.js`，經典錦囊及其翻譯在 `assets/classic-tips.js`。財富階梯和錦囊小卡分別由 `assets/ladder-studio.js`、`assets/fortune-studio.js` 繪製，共用 `assets/card-art.js`。網頁版載入原始 PNG，本機 HTML 則用 `assets/local-card-art.js` 提供的 WebP 副本匯出小卡。更動網站檔案時，一併調高 `sw.js` 的快取版本。
 3. 推送到 `main` 後，[GitHub Pages](https://github.com/yaohjana/money-fountain/settings/pages) 會從根目錄發佈網站。可在 [Actions](https://github.com/yaohjana/money-fountain/actions) 檢查發佈進度。
 
 ## 素材與製作

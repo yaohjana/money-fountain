@@ -36,7 +36,7 @@ const ladderStudio = (() => {
   const artKey = 'moneyClock.cardScene';
   const week = 7 * 86400000;
   let artPreference = '', answered = '', saved = null, lastLevel;
-  let lastDraw = '', sequence = 0, bound = false, localPack;
+  let lastDraw = '', sequence = 0, bound = false;
   const classic = 'classic';
   const lifeButtons = () => document.querySelectorAll('[data-life]');
   function renderLife(cur) {
@@ -142,25 +142,6 @@ const ladderStudio = (() => {
     }
   }
 
-  // Browsers prohibit exporting canvases containing file:// images. The bundled
-  // WebP copies are only used in that mode. Hosted sites use the cached originals.
-  async function loadImage(id) {
-    if (location.protocol === 'file:' && !window.localCardArt) {
-      localPack ||= new Promise((resolve,reject) => {
-        const script = document.createElement('script');
-        script.src = 'assets/local-card-art.js';
-        script.onload = resolve;
-        script.onerror = reject;
-        document.head.appendChild(script);
-      });
-      await localPack;
-    }
-    const image = new Image();
-    image.src = window.localCardArt?.[id] || 'assets/'+id+'.png';
-    await image.decode();
-    return image;
-  }
-
   async function preview(cur,id) {
     const version = ++sequence;
     const canvas = $('ladderPreview');
@@ -173,7 +154,7 @@ const ladderStudio = (() => {
     ctx.clearRect(0,0,720,1080);
     let image;
     if (id !== classic) {
-      try { image = await loadImage(id); }
+      try { image = await cardArt.loadImage(id); }
       catch {
         if (version !== sequence) return;
         id = classic;
@@ -210,10 +191,7 @@ const ladderStudio = (() => {
       ctx.fillStyle=fill;ctx.fill();
     }
     if (image) {
-      ctx.drawImage(image,0,0,720,405);
-      if (id==='pusher') {
-        ctx.save();ctx.scale(720/1672,405/941);paintPusher(ctx,0,2,.67);ctx.restore();
-      }
+      cardArt.draw(ctx,image,id,720,405);
       const fade=ctx.createLinearGradient(0,0,0,405);
       fade.addColorStop(0,'#031022b0');fade.addColorStop(.22,'#03102200');
       fade.addColorStop(.76,'#112b4000');fade.addColorStop(1,'#112b40');

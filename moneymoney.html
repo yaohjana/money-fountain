@@ -600,8 +600,7 @@
     .fortune-rule::before, .fortune-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg,transparent,#ffce656b); }
     .fortune-rule::after { transform: rotate(180deg); }
     #fortuneAction { color: #d3dfed; margin: auto; min-height: 3.4em; font-size: 16px; line-height: 1.7; max-width: 21em; text-wrap: balance; }
-    #fortuneAgain { display: flex; width: min(240px,90%); margin: 24px auto 14px; min-height: 48px; font-size: 16px; box-shadow: 0 5px 26px #ffc03a37; }
-    #fortuneReading { font-size: 12px; color: #96b3d0; text-underline-offset: 4px; }
+    #fortuneReading { display: block; font-size: 13px; line-height: 1.7; text-wrap: balance; color: #aec9e1; text-underline-offset: 4px; }
     #fortuneReading:hover { color: white; }
     #fortuneFx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     @media (max-height: 670px), (max-width: 365px) {
@@ -611,14 +610,12 @@
       #fortuneQuote { margin-top: 6px; font-size: 21px; }
       #fortuneAction { font-size: 14px; }
       .fortune-rule { margin: 6px auto; }
-      #fortuneAgain { margin: 14px auto 8px; min-height: 42px; }
     }
     @media (max-height: 500px) and (min-width: 600px) {
       #fortuneDialog { --bag-size: clamp(95px,21vw,140px); }
       .fortune-card { padding: 12px 22px 16px; width: min(660px,100%); display: grid; grid-template-columns: 31% 1fr; align-items: center; }
       .fortune-tools { grid-column: 1/-1; }
       .treasure { grid-row: 2/4; }
-      #fortuneAgain { grid-column: 2; }
       #fortuneReading { grid-column: 1/-1; }
       #fortuneAction { max-width: 24em; }
       #fortuneQuote { min-height: auto; }
@@ -1218,21 +1215,21 @@
     .studio-row { flex-wrap: wrap; }
     #cardChoice { font-weight: 600; font-size: 14px; color: #c5d6e9; }
     #matchScene { font-size: 13px; margin-left: auto; }
-    #cardScenes { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 10px 0 14px; }
-    #cardScenes button {
+    .card-scenes { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 10px 0 14px; }
+    .card-scenes button {
       position: relative; min-width: 0; border-radius: 11px; height: clamp(63px,6.3vw,84px);
       background: #0b1627 center 43% / cover no-repeat; background-image: var(--scenery);
       box-shadow: inset 0 0 0 1px #89a3c54a; overflow: hidden;
     }
-    #cardScenes button span {
+    .card-scenes button span {
       position: absolute; inset: auto 0 0; padding: 12px 2px 4px; font-size: 12px; color: white;
       background: linear-gradient(transparent,#040d1deb 67%); text-shadow: 0 1px 2px #000; line-height: 1.25;
     }
-    #cardScenes .icon { width: 31px; height: 31px; color: var(--gold); margin-bottom: 13px; }
-    #cardScenes button:hover { box-shadow: inset 0 0 0 2px #b7d8fa; }
-    #cardScenes button[aria-pressed=true] { outline: 2px solid var(--gold); outline-offset: 1px; }
-    #cardScenes button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
-    #cardScenes button[aria-pressed=true]::after {
+    .card-scenes .icon { width: 31px; height: 31px; color: var(--gold); margin-bottom: 13px; }
+    .card-scenes button:hover { box-shadow: inset 0 0 0 2px #b7d8fa; }
+    .card-scenes button[aria-pressed=true] { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .card-scenes button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+    .card-scenes button[aria-pressed=true]::after {
       content: '✓'; position: absolute; right: 4px; top: 4px; display: grid; place-items: center;
       width: 19px; height: 19px; font: bold 13px Arial,sans-serif; background: var(--gold); border-radius: 50%; color: #1c1b16;
     }
@@ -1247,15 +1244,15 @@
       .life-choices button { font-size: 13px; padding-inline: 10px; }
       .studio-heading, .card-figure { grid-area: auto; }
       #ladderPreview { width: min(65%,230px); }
-      #cardScenes button { height: 58px; }
+      .card-scenes button { height: 58px; }
       .studio-row { gap: 5px 9px; }
       .card-studio #matchScene { padding-inline: 10px; }
       .share-actions button { flex: 1 0 auto; max-width: 100%; }
     }
     @media(max-width: 520px) {
-      #cardScenes button { height: 49px; }
-      #cardScenes button span { display: none; }
-      #cardScenes .icon { margin-bottom: 0; width: 26px; height: 26px; }
+      .card-scenes button { height: 49px; }
+      .card-scenes button span { display: none; }
+      .card-scenes .icon { margin-bottom: 0; width: 26px; height: 26px; }
       .life-choices button { flex: 1 0 auto; }
     }
     .level-guide {
@@ -1269,11 +1266,117 @@
     .guide-credit a { color: #bfdbf4; }
     #seeGrowth { font-size: 14px; color: var(--gold); margin-top: 10px; }
     #cardStudio, #stairDetail { scroll-margin-top: 14px; }
+    #quickTipCard {
+      position: relative; z-index: 1; gap: 5px; color: #f6dda7; min-height: 28px;
+      padding-inline: 7px; border: 1px solid #f6cf7638; border-radius: 8px; font-size: 13px;
+      background: #302d31;
+    }
+    #quickTipCard:hover { border-color: #ffce65; }
+    .fortune-buttons { display: flex; margin: 20px auto 13px; justify-content: center; gap: 10px; }
+    .fortune-buttons button { flex: 1; padding: 9px 12px; font-size: 15px; min-height: 46px; }
+    #fortuneAgain { color: #ffe4ab; border-color: #af895455; background: #ffcf6510; }
+    #fortuneAgain:hover { background: #ffcf6520; }
+    @media(max-width:365px),(max-height:670px) {
+      .fortune-buttons { margin: 14px auto 9px; gap: 6px; }
+      .fortune-buttons button { font-size: 14px; gap: 4px; padding-inline: 6px; min-height: 42px; }
+    }
+    @media(max-height:500px) and (min-width:600px) {
+      .fortune-buttons { grid-column: 2; width: 100%; }
+    }
+    @media(min-width:981px) and (max-width:1180px),(max-width:365px) {
+      .fortune-links { gap: 9px; }
+      #quickTipCard .icon { display: none; }
+    }
+    #tipStudio {
+      padding: 0; margin: auto; width: min(1000px,96vw); max-width: none;
+      max-height: 94vh; max-height: 94dvh; border: 1px solid #344967; border-radius: 22px;
+      color: var(--paper); background: #0d192b; box-shadow: 0 24px 100px #000a; overflow: hidden;
+    }
+    #tipStudio::backdrop { background: #010711d9; backdrop-filter: blur(7px); }
+    .tip-editor {
+      display: flex; flex-direction: column; max-height: calc(94vh - 2px); max-height: calc(94dvh - 2px);
+    }
+    .tip-head, .tip-save, .tip-caption { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+    .tip-head, .tip-save { flex: none; padding: 14px 24px; background: #111f32; }
+    .tip-head { border-bottom: 1px solid var(--line); }
+    .tip-head h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; }
+    .tip-head h2 .icon { color: var(--gold); }
+    #tipClose { min-width: 36px; height: 36px; border-radius: 50%; }
+    .tip-body {
+      padding: 24px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+      display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 16px 24px;
+      grid-template-areas: "proof design" "options design";
+    }
+    .tip-proof { grid-area: proof; }
+    #tipPreview {
+      width: 100%; height: auto; border-radius: 6px; aspect-ratio: 3/2; display: block;
+      box-shadow: 0 10px 25px #03091370; background: #efe7d4;
+    }
+    .tip-caption { flex-wrap: wrap; color: #a9bdd3; font-size: 13px; margin-top: 12px; }
+    .tip-design { grid-area: design; }
+    #tipArtName { color: #d1e0ef; font-size: 14px; }
+    #tipMatch { color: var(--aqua); margin-left: auto; font-size: 13px; }
+    #tipScenes { margin: 8px 0 0; gap: 9px; }
+    #tipScenes button { height: auto; aspect-ratio: 1.14; }
+    #tipScenes button span { font-size: 11px; }
+    .tip-print-options { grid-area: options; align-self: start; }
+    .tip-print-options fieldset { padding: 0; margin: 0; border: none; display: flex; gap: 9px; min-width: 0; }
+    .tip-print-options legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 8px; }
+    .tip-print-options label {
+      padding: 8px 5px; min-width: 0; display: flex; justify-content: center; align-items: center;
+      flex: 1; gap: 7px; cursor: pointer; border-radius: 10px; color: #bed0e4; font-size: 14px;
+      background: #111f32; border: 1px solid #344966;
+    }
+    .tip-print-options label:has(:checked) { border-color: #c29c53; color: var(--gold); background: #ffce6512; }
+    .tip-print-options input { margin: 0; }
+    #tipGuide, #tipStatus { font-size: 13px; line-height: 1.6; margin-top: 8px; color: #a8bbce; }
+    #tipStatus { color: var(--gold); }
+    .tip-save { border-top: 1px solid var(--line); justify-content: flex-end; }
+    .tip-save .card-size { margin: 0 auto 0 0; }
+    .tip-save button:disabled { opacity: .5; cursor: progress; }
+    @media (max-width:800px) {
+      .tip-body { padding: 16px; gap: 14px; }
+      #tipScenes button { aspect-ratio: .99; }
+      #tipScenes button span { display: none; }
+      .tip-head, .tip-save { padding: 11px 16px; }
+    }
+    @media (max-width:690px) {
+      #tipStudio { width: min(96vw,490px); border-radius: 17px; }
+      .tip-body { display: flex; flex-direction: column; padding: 12px 14px; gap: 9px; }
+      .tip-head h2 { font-size: 17px; }
+      .tip-head, .tip-save { padding: 9px 13px; }
+      .tip-save button { flex: 1; padding: 8px; font-size: 14px; }
+      .tip-save .card-size { display: none; }
+      #tipScenes { gap: 7px; }
+      #tipScenes button { aspect-ratio: auto; height: clamp(39px,5.3dvh,54px); }
+      #tipScenes .icon { margin-bottom: 0; height: 23px; }
+      .tip-caption { gap: 4px; font-size: 12px; margin-top: 7px; }
+      .tip-caption .toggle-inline { font-size: 13px; }
+      .tip-print-options label { font-size: 13px; gap: 5px; }
+    }
+    @media (max-width:370px) {
+      .tip-save .icon, .tip-print-options label .icon, .fortune-buttons .icon { display: none; }
+    }
+
+    #tipSheet { display: none; }
+    @page tipPaper { size: A4 portrait; margin: 10mm; }
+    @media print {
+      html.print-tip, html.print-tip body {
+        page: tipPaper; height: auto; overflow: visible; background: white; margin: 0; padding: 0;
+      }
+      html.print-tip body > :not(#tipSheet), html.print-tip dialog::backdrop { display: none !important; }
+      html.print-tip #tipSheet {
+        display: block; margin: 0 auto; width: 180mm; height: 270mm;
+        print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 6 7"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
       <symbol id="i-fountain" viewBox="0 0 24 24"><path d="M3 20h18M5 20l-2-4h18l-2 4M12 13V5m0 0-2-2m2 2 2-2M9 13C9 7 3 6 3 10m12 3c0-6 6-7 6-3"/></symbol>
       <symbol id="i-ladder" viewBox="0 0 24 24"><path d="M3 18h4v-5h5V8h5V3h4M3 21h18M5 3v4M3 5h4"/></symbol>
       <symbol id="i-income" viewBox="0 0 24 24"><path d="M19 8V5a1 1 0 0 0-1.2-1L5 6.5A2.5 2.5 0 0 0 3 9v9a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H4m17 4h-5a2 2 0 0 0 0 4h5"/></symbol>
@@ -1454,6 +1557,7 @@
               <svg aria-hidden="true" class="icon"><use href="#i-refresh"/></svg>搖一搖
             </button>
             <button type="button" class="flat" id="readFortune" aria-haspopup="dialog" aria-controls="fortuneDialog">看解籤<svg aria-hidden="true" class="icon"><use href="#i-next"/></svg></button>
+            <button type="button" class="flat" id="quickTipCard" aria-haspopup="dialog" aria-controls="tipStudio" aria-label="製作錦囊小卡" title="製作錦囊小卡"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>小卡</button>
           </div>
         </article>
       </div>
@@ -1618,7 +1722,7 @@
             <span id="cardChoice" aria-live="polite"></span>
             <button type="button" id="matchScene" aria-pressed="true">跟隨首頁</button>
           </div>
-          <div id="cardScenes" role="group" aria-labelledby="artHeading"></div>
+          <div id="cardScenes" class="card-scenes" role="group" aria-labelledby="artHeading"></div>
           <label class="toggle-inline">
             <input type="checkbox" id="privacyCardToggle" checked>
             隱私遮罩（不顯示實際金額）
@@ -1855,14 +1959,62 @@
           <div class="fortune-rule" aria-hidden="true">✦</div>
           <p id="fortuneAction"></p>
         </div>
-        <button type="button" class="btn-primary" id="fortuneAgain" autofocus>
-          <svg aria-hidden="true" class="icon"><use href="#i-refresh"/></svg>再搖一次
-        </button>
+        <div class="fortune-buttons">
+          <button type="button" class="btn-ghost" id="fortuneAgain" autofocus>
+            <svg aria-hidden="true" class="icon"><use href="#i-refresh"/></svg>再搖一次
+          </button>
+          <button type="button" class="btn-primary" id="makeTipCard" aria-haspopup="dialog" aria-controls="tipStudio">
+            <svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>製作小卡
+          </button>
+        </div>
         <a id="fortuneReading" target="_blank" rel="noopener noreferrer"></a>
       </section>
     </div>
     <canvas id="fortuneFx" aria-hidden="true"></canvas>
   </dialog>
+
+  <dialog id="tipStudio" aria-labelledby="tipStudioTitle">
+    <div class="tip-editor">
+      <header class="tip-head">
+        <h2 id="tipStudioTitle"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>製作錦囊小卡</h2>
+        <button type="button" class="tool" id="tipClose" aria-label="關閉小卡編輯器" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="tip-body">
+        <div class="tip-proof">
+          <canvas width="1800" height="1200" id="tipPreview" role="img" aria-label="錦囊小卡預覽"></canvas>
+          <div class="tip-caption">
+            <label class="toggle-inline"><input id="tipInclude" type="checkbox" checked>附上行動建議</label>
+            <span>15 × 10 cm</span>
+          </div>
+          <p id="tipStatus" role="status" hidden></p>
+        </div>
+        <div class="tip-design">
+          <div class="studio-row">
+            <h3 id="tipArtTitle">財富意象</h3>
+            <span id="tipArtName" aria-live="polite"></span>
+            <button type="button" class="flat" id="tipMatch">跟隨首頁</button>
+          </div>
+          <div id="tipScenes" class="card-scenes" role="group" aria-labelledby="tipArtTitle"></div>
+        </div>
+        <div class="tip-print-options">
+          <fieldset>
+            <legend>列印版型</legend>
+            <label><input type="radio" name="tipLayout" value="tent" checked>
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m2 19 5-14 5 14H2ZM7 5l10-2 5 14-10 2m-5-14 10-2"/></svg>桌立折卡</label>
+            <label><input type="radio" name="tipLayout" value="flat">
+              <svg aria-hidden="true" class="icon"><use href="#i-card"/></svg>平面小卡</label>
+          </fieldset>
+          <p id="tipGuide" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="tip-save">
+        <span class="card-size">PNG · 1800 × 1200</span>
+        <button id="tipDownload" class="btn-ghost" type="button" disabled><svg aria-hidden="true" class="icon"><use href="#i-install"/></svg>下載 PNG</button>
+        <button id="tipPrint" class="btn-primary" type="button" disabled><svg aria-hidden="true" class="icon"><use href="#i-print"/></svg>列印小卡</button>
+      </div>
+    </div>
+  </dialog>
+  <canvas id="tipSheet" aria-hidden="true"></canvas>
 
   <div class="boom" id="boom" role="status">
     <button type="button" class="boom-card" id="boomCard" title="關閉通知">
@@ -1873,7 +2025,10 @@
   </div>
 
   <script src="./assets/languages.js"></script>
+  <script src="./assets/classic-tips.js"></script>
+  <script src="./assets/card-art.js"></script>
   <script src="./assets/ladder-studio.js"></script>
+  <script src="./assets/fortune-studio.js"></script>
   <script>
     'use strict';
 
@@ -2346,6 +2501,16 @@
         topicId, topic: topic.name, quote, action, reading: FORTUNE_READING[reading]
       }))
     );
+
+    // Keep original tip numbers stable. A book is a topic even when it has multiple references.
+    const originalTipCount = FORTUNES.length;
+    for (const book of CLASSIC_BOOKS) {
+      const topicId = FORTUNE_TOPICS.length;
+      FORTUNE_TOPICS.push({ name: book.topic, cards: book.cards });
+      for (const [quote, action, ref = 0] of book.cards) {
+        FORTUNES.push({ topicId, topic: book.topic, quote, action, source: book.sources[ref] });
+      }
+    }
 
     const LADDER_LEVELS = [
       {
@@ -3285,6 +3450,14 @@
       try {
         const saved = JSON.parse(localStorage.getItem(fortuneStore));
         const valid = n => Number.isInteger(n) && n >= 0 && n < FORTUNES.length;
+        if (saved?.size === originalTipCount && valid(saved.index) && saved.index < originalTipCount
+          && saved.day === new Date().toDateString()) {
+          fortuneIndex = saved.index;
+          fortuneDeck = buildFortuneDeck(FORTUNES[fortuneIndex].topicId).filter(n => n !== fortuneIndex);
+          saveFortune();
+          renderFortune();
+          return;
+        }
         if (saved?.size === FORTUNES.length && valid(saved.index) && Array.isArray(saved.deck)
           && saved.deck.every(valid) && new Set([...saved.deck,saved.index]).size === saved.deck.length + 1) {
           fortuneDeck = saved.deck;
@@ -3301,16 +3474,20 @@
     function drawFortune() {
       if (!fortuneDeck.length) fortuneDeck = buildFortuneDeck(FORTUNES[fortuneIndex]?.topicId);
       fortuneIndex = fortuneDeck.pop();
+      saveFortune();
+      renderFortune();
+    }
+
+    function saveFortune() {
       try {
         localStorage.setItem(fortuneStore, JSON.stringify({
           size: FORTUNES.length, day: new Date().toDateString(), index: fortuneIndex, deck: fortuneDeck
         }));
       } catch { /* 繼續使用記憶體中的籤序 */ }
-      renderFortune();
     }
 
     function renderFortune() {
-      const { topic, quote, action, reading } = FORTUNES[fortuneIndex];
+      const { topic, quote, action, reading, source } = FORTUNES[fortuneIndex];
       setText($('fortuneText'), quote);
       setText($('fortuneTopic'), topic);
       setText($('fortuneKind'), topic);
@@ -3325,8 +3502,11 @@
         }));
       } else setText(title, quote);
       setText($('fortuneAction'), action);
-      setText($('fortuneReading'), tr("延伸閱讀 · ") + reading[0] + ' ↗');
-      $('fortuneReading').href = reading[1];
+      const label = source
+        ? tr('觀念改寫 · {0}', tr(source.title)) + (source.author ? ' · ' + tr(source.author) : '')
+        : tr("延伸閱讀 · ") + reading[0];
+      setText($('fortuneReading'), label + ' ↗');
+      $('fortuneReading').href = source ? source.url : reading[1];
     }
 
     let fortuneFrame = 0;
@@ -3370,6 +3550,7 @@
 
     function bindFortunes() {
       loadFortune();
+      fortuneStudio.bind();
       for (const id of ['drawFortune','fortuneAgain','fortunePouch']) {
         $(id).addEventListener('click', () => openFortune(true));
       }
@@ -4113,7 +4294,7 @@
       });
     }
     function gainBlocked() {
-      return fortuneDialog.open || gallery.open || $('installDialog').open;
+      return fortuneDialog.open || $('tipStudio').open || gallery.open || $('installDialog').open;
     }
     function showUnitCoins() {
       // 每枚都對應一個完整的元，快速進帳時讓多枚錯開，避免瞬間建立過多元素。
@@ -5279,7 +5460,7 @@
       const popCoins = trackCoins && pendingCoins > 0 && !gainBlocked();
       if (popCoins) showUnitCoins();
       if (byCoin ? popCoins : crossed > 0) {
-        if (!fortuneDialog.open && state.sound && nowMs - lastSoundAt > 420) {
+        if (!fortuneDialog.open && !$('tipStudio').open && state.sound && nowMs - lastSoundAt > 420) {
           lastSoundAt = nowMs;
           playCoin(.25);
         }
@@ -5395,7 +5576,7 @@
     }
     function loop(now) {
       sceneFrame = requestAnimationFrame(loop);
-      if (gallery.open || $('view-fountain').hidden || now - lastFrame < 16) return;
+      if (gallery.open || $('tipStudio').open || $('view-fountain').hidden || now - lastFrame < 16) return;
       const dt = Math.min(50, now - lastFrame);
       lastFrame = now;
       stepFountain(dt);
@@ -5814,7 +5995,7 @@
       });
       $('boomCard').addEventListener('click', () => boom.classList.remove('show'));
       document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || fortuneDialog.open || gallery.open || $('installDialog').open) return;
+        if (event.key !== 'Escape' || $('tipStudio').open || fortuneDialog.open || gallery.open || $('installDialog').open) return;
         if (!$('musicDock').hidden) toggleMusicDock();
         else if (boom.classList.contains('show')) boom.classList.remove('show');
         else if (document.querySelector('.app.focus-mode')) toggleFocus();

@@ -85,6 +85,26 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+	.entertainment-notice {
+	  flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+	  gap: 3px 15px; padding: 6px 12px;
+	  background: #fdf8eb;
+	  color: #6b532d;
+	  border-bottom: 1px solid #f0e4c8;
+	  font-size: 13px; line-height: 1.4; text-align: center; text-wrap: balance;
+	}
+    .entertainment-notice strong { display: flex; align-items: center; gap: 7px; }
+    .entertainment-notice .icon { stroke-width: 2.2; }
+    .taiwan-scope { font-size: .93em; color: #4b310c; font-weight: 600; }
+    @media (min-width: 1061px) {
+      .taiwan-scope { border-left: 1px solid #8e5d16; padding-left: 15px; }
+    }
+    @media (max-width: 1060px), (max-height: 790px) {
+      .entertainment-notice { font-size: clamp(13px,3.8vw,14px); padding: 6px 10px; }
+    }
+    @media (max-width: 1060px) {
+      .entertainment-notice { flex-direction: column; gap: 1px; }
+    }
     .top { flex: none; background: #0a1422; border-bottom: 1px solid #1c2a3d; z-index: 10; }
     .top-inner {
       margin: auto; width: var(--wrap); position: relative; min-height: var(--bar); gap: 16px;
@@ -1215,6 +1235,13 @@
     </defs>
   </svg>
   <main class="app">
+    <p class="entertainment-notice" role="note">
+      <strong>
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M10.3 4.5a2 2 0 0 1 3.4 0l8.1 14A1.7 1.7 0 0 1 20.3 21H3.7a1.7 1.7 0 0 1-1.5-2.5zM12 9v5m0 3v.1"/></svg>
+        <span>本程式僅供娛樂，不代表任何金錢與意義。</span>
+      </strong>
+      <span class="taiwan-scope">資料以台灣為主，金額均以新台幣（TWD）表示。</span>
+    </p>
     <header class="top">
       <div class="top-inner">
         <div class="site-identity">

@@ -3,7 +3,7 @@
 // 更新插畫、程式或配樂時調高版本。同一台主機的其他網站保留原本的快取。
 const scopeURL = new URL(self.registration.scope);
 const prefix = 'money-fountain:' + scopeURL.pathname + ':';
-const cacheName = prefix + 'v7';
+const cacheName = prefix + 'v9';
 const entry = 'moneymoney.html';
 const core = [
   entry, 'manifest.webmanifest', 'coin.mp3', 'assets/blessing.wav',

@@ -18,11 +18,3 @@
 !/music/
 /music/*
 !/music/*.mp3
-!/scripts/
-/scripts/*
-!/scripts/*.mjs
-!/.github/
-/.github/*
-!/.github/workflows/
-/.github/workflows/*
-!/.github/workflows/update-rates.yml

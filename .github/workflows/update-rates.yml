@@ -1,13 +1,13 @@
-name: Refresh Bank of Taiwan rates
+name: Refresh exchange rates
 on:
   schedule:
-    - cron: '4,14,24,34,44,54 * * * *'
+    - cron: '6,21,36,51 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency: bank-of-taiwan-rates
+concurrency: exchange-rates
 
 jobs:
   update:
@@ -35,5 +35,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh Bank of Taiwan reference rates"
+          git commit -m "Refresh CC mid-market rates"
           git push origin HEAD:rates

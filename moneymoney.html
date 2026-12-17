@@ -85,6 +85,26 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+	.entertainment-notice {
+	  flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+	  gap: 3px 15px; padding: 6px 12px;
+	  background: #fdf8eb;
+	  color: #6b532d;
+	  border-bottom: 1px solid #f0e4c8;
+	  font-size: 13px; line-height: 1.4; text-align: center; text-wrap: balance;
+	}
+    .entertainment-notice strong { display: flex; align-items: center; gap: 7px; }
+    .entertainment-notice .icon { stroke-width: 2.2; }
+    .taiwan-scope { font-size: .93em; color: #4b310c; font-weight: 600; }
+    @media (min-width: 1061px) {
+      .taiwan-scope { border-left: 1px solid #8e5d16; padding-left: 15px; }
+    }
+    @media (max-width: 1060px), (max-height: 790px) {
+      .entertainment-notice { font-size: clamp(13px,3.8vw,14px); padding: 6px 10px; }
+    }
+    @media (max-width: 1060px) {
+      .entertainment-notice { flex-direction: column; gap: 1px; }
+    }
     .top { flex: none; background: #0a1422; border-bottom: 1px solid #1c2a3d; z-index: 10; }
     .top-inner { margin: auto; width: var(--wrap); position: relative; height: var(--bar); }
     h1 { display: flex; }
@@ -1079,55 +1099,6 @@
       html:lang(en) #sceneGrid button, html:lang(ja) #sceneGrid button { font-size: clamp(11px,3vw,13px); }
       html:lang(en) .live-line, html:lang(ko) .live-line { font-size: 11px; }
     }
-    .money .currency-picker { position: relative; display: inline-flex; align-items: center; gap: .08em; cursor: pointer; }
-    .currency-picker .icon { width: .55em; height: .55em; transform: rotate(90deg); }
-    #currency { position: absolute; inset: -6px 0; opacity: 0; width: 100%; height: calc(100% + 12px); font-size: 16px; cursor: pointer; }
-    .currency-picker:focus-within { outline: 2px solid var(--gold); border-radius: 4px; }
-    .currency-settings {
-      padding: 16px 20px; border: 1px solid #2a4057; border-radius: 17px;
-      background: linear-gradient(120deg,#11273b,#0f1c2e); margin: 0 0 var(--gap);
-    }
-    .rate-top { display: flex; flex-wrap: wrap; gap: 8px 15px; align-items: center; }
-    .currency-settings label { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; }
-    #incomeCurrency { padding: 8px; border-radius: 9px; border: 1px solid #40536c; background: #142134; color: #ffce65; }
-    .currency-settings p { font-size: 12px; color: #a6b5c9; line-height: 1.6; }
-    .currency-settings a { color: #bbd7fb; }
-    #rateNote { color: #a4e5d8; }
-    #rateNote[data-saved] { color: #ffce83; }
-    #updateRates { min-height: 36px; padding: 0 11px; margin-left: auto; border-radius: 10px; font-size: 13px; }
-    #updateRates:disabled { opacity: .6; cursor: default; }
-    #updateRates[aria-busy=true] svg { animation: fx-refresh 1s linear infinite; }
-    @keyframes fx-refresh { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { #updateRates[aria-busy=true] svg { animation: none; } }
-    #fxPairs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin-block: 12px 8px; }
-    #fxPairs button {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      background: #0a1727; border: 1px solid #2b4056; border-radius: 10px;
-      padding: 10px 13px; gap: 4px; color: #c1d0e4; font-size: 13px; font-variant-numeric: tabular-nums;
-    }
-    #fxPairs b { color: #f5f8ff; font-size: 15px; }
-    #fxPairs button:hover { border-color: #6381a4; }
-    #fxPairs button[aria-pressed=true] { background: #362e22; border-color: #b99247; }
-    #fxPairs button[aria-pressed=true] b { color: var(--gold); }
-    @media(max-width:835px) {
-      .currency-settings { padding: 12px; }
-      #fxPairs { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      #fxPairs button { padding: 9px; font-size: 12px; }
-      #fxPairs b { font-size: 13px; }
-      #rateNote { order: 3; width: 100%; }
-      #updateRates { padding-inline: 8px; }
-      #incomeCurrency { max-width: min(49vw,190px); }
-      .currency-settings label { gap: 6px; font-size: 13px; }
-      .rate-top { column-gap: 6px; }
-    }
-    @media(max-width:500px) {
-      #updateRates { min-width: 38px; }
-      #updateRates span { display: none; }
-    }
-    @media(max-width:365px) {
-      #fxPairs button { align-items: flex-start; flex-direction: column; }
-      #incomeCurrency { font-size: 12px; }
-    }
     .live-feed small { margin-left: 4px; }
     #view-ledger .row { gap: 6px 14px; flex-wrap: wrap; }
     #view-ledger .caption { margin: 0; }
@@ -1188,6 +1159,13 @@
     </defs>
   </svg>
   <main class="app">
+    <p class="entertainment-notice" role="note">
+      <strong>
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M10.3 4.5a2 2 0 0 1 3.4 0l8.1 14A1.7 1.7 0 0 1 20.3 21H3.7a1.7 1.7 0 0 1-1.5-2.5zM12 9v5m0 3v.1"/></svg>
+        <span>本程式僅供娛樂，不代表任何金錢與意義。</span>
+      </strong>
+      <span class="taiwan-scope">資料以台灣為主，金額均以新台幣（TWD）表示。</span>
+    </p>
     <header class="top">
       <div class="top-inner">
         <h1><button type="button" class="brand" data-go="fountain">
@@ -1252,7 +1230,7 @@
           <div class="live-line"><span class="beacon" id="beacon">進帳中</span><time id="nowLabel"></time></div>
           <div class="total">
             <h2>今年累積收入<button type="button" class="flat" aria-pressed="false" id="privacy" aria-label="隱藏首頁金額" title="隱藏首頁金額"><svg aria-hidden="true" class="icon off-icon"><use href="#i-eye"/></svg><svg aria-hidden="true" class="icon on-icon"><use href="#i-hide"/></svg></button></h2>
-            <div class="money"><span class="currency-picker"><span id="currencySymbol">NT$</span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg><select id="currency" aria-label="顯示幣別"></select></span><strong id="amount" class="secret"></strong></div>
+            <div class="money"><span>NT$</span><strong id="amount" class="secret"></strong></div>
           </div>
           <div class="live-feed">
             <div><p><svg aria-hidden="true" class="icon"><use href="#i-bolt"/></svg>每秒進帳</p><strong class="secret" id="livePerSec">0</strong><small>元</small></div>
@@ -1341,7 +1319,7 @@
     </section>
     <section class="view" id="view-ladder" data-view="ladder" role="tabpanel" aria-labelledby="tab-ladder" hidden>
       <h2 class="page-title"><svg aria-hidden="true" class="icon"><use href="#i-ladder"/></svg>財富階梯</h2>
-      <p class="page-lead">參考 Nick Maggiulli《財富階梯》，以每美元約 32 元新台幣換算六階門檻。輸入淨資產，或點選階梯查看各階段的生活與理財課題。</p>
+      <p class="page-lead">六階門檻參考 Nick Maggiulli《財富階梯》，以新台幣估算。輸入淨資產，或點選階梯查看各階段的生活與理財課題。</p>
 
       <div class="ladder-hero">
         <article class="card">
@@ -1459,17 +1437,6 @@
     <section class="view" id="view-income" data-view="income" role="tabpanel" aria-labelledby="tab-income" hidden>
       <h2 class="page-title"><svg aria-hidden="true" class="icon"><use href="#i-income"/></svg>收入設定</h2>
     <p class="page-lead" id="incomeLead">輸入主動與被動年收入，所有頁面會即時更新。修改後會從元旦重新換算今年收入，本次累積則從修改時起改用新速度。</p>
-    <div class="currency-settings">
-      <div class="rate-top">
-        <label>顯示幣別<select id="incomeCurrency"></select></label>
-        <p id="rateNote" role="status"></p>
-        <button type="button" id="updateRates" class="btn-ghost" title="更新匯率" aria-label="更新匯率">
-          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>更新匯率</span>
-        </button>
-      </div>
-      <div id="fxPairs"></div>
-      <p><a href="https://ccvia.app/" target="_blank" rel="noopener noreferrer" lang="en">CC</a> · <span id="quoteTime"></span> · <span>市場中間價，僅供試算。</span></p>
-    </div>
     <section class="controls">
       <article class="panel active">
         <h2><label for="activeIncome">主動收入</label></h2>
@@ -1715,66 +1682,27 @@
     const motionSetting = matchMedia('(prefers-reduced-motion: reduce)');
     let reduceMotion = motionSetting.matches;
     // 翻譯只套用在網站本身的文案。金額、輸入內容及儲存用的識別碼維持原值。
-    // 離線首次啟動的參考值。所有統計使用台幣，手動輸入的金額另存原幣。
-    const builtInQuote = {
-      provider:'cc', rates:{TWD:1, USD:33.08320008, CNY:4.92797906, JPY:.20431435, KRW:.02457558},
-      fileTime:Date.parse('2026-12-17T15:17:29.031+08:00'), fetchedAt:0
-    };
-    let quote = builtInQuote;
-    let fx = quote.rates;
-    const defaults = {'zh-TW':'TWD',en:'USD','zh-CN':'CNY',ja:'JPY',ko:'KRW'};
-    const currencySymbols = {TWD:'NT$',USD:'US$',CNY:'CN¥',JPY:'¥',KRW:'₩'};
-    let preference = 'auto';
-    try {
-      const saved = localStorage.getItem('moneyClock.currency');
-      if (Object.hasOwn(fx,saved)) preference = saved;
-    } catch {}
-    let currency = selectedCurrency();
-    function selectedCurrency() { return preference === 'auto' ? defaults[locale] : preference; }
-    function exchange(n) { return n / fx[currency]; }
-    function toBase(n) { return n * fx[currency]; }
-    function symbol() { return currencySymbols[currency]; }
-    function minorDigits() { return ['JPY','KRW'].includes(currency) ? 0 : 2; }
-    function inputMoney(n) { return String(Number(exchange(n).toFixed(minorDigits()))); }
-    function amountNumber(n) { return exchange(n).toLocaleString('en-US',{maximumFractionDigits:minorDigits()}); }
-    function price(n) { return symbol() + amountNumber(n); }
-    function compactPrice(n) {
-      const value = exchange(n);
-      if (Math.abs(value) < 10000) return price(n);
-      if (locale === 'en') return symbol()+compactEN.format(value);
+    // 舊版也以新台幣儲存輸入金額，沿用原有紀錄，不再依語言換算。
+    function inputMoney(n) { return String(Number(n.toFixed(2))); }
+    function amountNumber(n) { return n.toLocaleString('en-US',{maximumFractionDigits:2}); }
+    function price(n) { return 'NT$' + amountNumber(n); }
+    function compactPrice(value) {
+      if (Math.abs(value) < 10000) return price(value);
+      if (locale === 'en') return 'NT$'+compactEN.format(value);
       const large = Math.abs(value) >= 100000000;
-      return symbol()+(value/(large?1e8:1e4)).toLocaleString('en-US',{maximumFractionDigits:2}) +
-        (large ? tr('億') : tr('萬'));
+      return 'NT$'+amountNumber(value/(large ? 1e8 : 1e4)) + (large ? tr('億') : tr('萬'));
     }
-    function setCurrencyUI() {
-      const sign = symbol();
-      const opts = ['auto',...Object.keys(fx)];
-      for (const box of [$('currency'),$('incomeCurrency')]) {
-        box.replaceChildren(...opts.map(id=>new Option(id==='auto' ? tr('跟隨語言')+' · '+defaults[locale] : id+' · '+tr(id), id)));
-        box.value = preference;
-        box.onchange = () => {
-          preference = box.value;
-          try { localStorage.setItem('moneyClock.currency',preference); } catch {}
-          applyLanguage();
-          refreshLanguage();
-        };
-      }
-      setText($('currencySymbol'),sign);
-      $('currency').setAttribute('aria-label',tr('顯示幣別')+' · '+currency);
-      renderQuotes();
+    function localizeAmounts() {
       for (const [id,value] of Object.entries({activeIncome:state.active,passiveIncome:state.passive,
         netWorthInput:state.netWorth,wishInput:state.wish})) {
         const input = $(id);
         input.value = inputMoney(value);
         input.step = 'any';
-        input.inputMode = minorDigits() ? 'decimal' : 'numeric';
-        if (id==='wishInput') input.min = minorDigits() ? '.01' : '1';
+        input.inputMode = 'decimal';
+        if (id==='wishInput') input.min = '.01';
         const perYear = id==='activeIncome'||id==='passiveIncome';
-        input.nextElementSibling.textContent = currency+(perYear? tr('／年'):'');
+        input.nextElementSibling.textContent = 'TWD'+(perYear ? tr('／年') : '');
       }
-      const unit = (locale === 'zh-TW' && currency === 'TWD') || (locale === 'zh-CN' && currency === 'CNY') ? '元'
-        : locale === 'ko' && currency === 'KRW' ? '원' : locale === 'ja' && currency === 'JPY' ? '円' : currency;
-      for (const el of document.querySelectorAll('.live-feed small')) el.textContent = unit;
       for (const item of DAILY_UNLOCKS) item.tag = price(item.cost);
       for (const lv of LADDER_LEVELS) {
         lv.rangeLabel = lv.level===1 ? '< '+price(lv.max) : lv.level===6 ? price(lv.min)+'+' : price(lv.min)+' – '+price(lv.max);
@@ -1786,14 +1714,14 @@
         btn.textContent = price(+btn.dataset.value/(monthly?12:1))+tr(monthly?'／月':'／年');
       }
     }
-    const currencyTokens = {sym:symbol, ccy:()=>currency, basic:()=>price(25000), raise:()=>price(10000)};
+    const amountTokens = {sym:()=> 'NT$', ccy:()=> 'TWD', basic:()=>price(25000), raise:()=>price(10000)};
     const copyIndex = {'zh-TW':4, en:0, 'zh-CN':1, ja:2, ko:3};
     const compactEN = new Intl.NumberFormat('en', {notation:'compact',maximumFractionDigits:2});
     function tr(text, ...values) {
       const raw = MONEY_COPY[text]?.[copyIndex[locale]] ?? text;
       if (!raw.includes('{')) return raw;
       return raw.replace(/\{(\d+|sym|ccy|basic|raise)\}/g, (_,key) =>
-        Object.hasOwn(currencyTokens,key) ? currencyTokens[key]() : values[key]);
+        Object.hasOwn(amountTokens,key) ? amountTokens[key]() : values[key]);
     }
     function monthLabel(m) {
       return locale === 'en' ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m]
@@ -1847,9 +1775,8 @@
       if (manifest && manifest.getAttribute('href') !== manifestPath()) manifest.href = manifestPath();
       $('language').value = locale;
       $('languageCode').textContent = $('language').selectedOptions[0].dataset.short;
-      currency = selectedCurrency();
       for (const translate of localizers) translate();
-      setCurrencyUI();
+      localizeAmounts();
       for (const mark of MARKS) {
         mark.title = mark.v === 1 ? tr('累積第一元！') : tr('突破 {0} 元！',formatInt(mark.v));
         mark.sub = tr('本次累積收入又達成一個里程碑');
@@ -1862,164 +1789,6 @@
       clockFormat = new Intl.DateTimeFormat(locale, {
         year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
       });
-    }
-
-    const rateStore = 'moneyClock.rates.v2';
-    const inputStore = 'moneyClock.originalAmounts.v1';
-    const originalAmounts = {};
-    const moneyFields = ['active','passive','netWorth','wish'];
-    const currencies = ['USD','CNY','JPY','KRW'];
-    const webRates = ['https:', 'http:'].includes(location.protocol);
-    // GitHub Pages 只提供靜態網站。匯率由獨立分支提供，請求不帶使用者輸入的金額。
-    const rateURL = 'https://raw.githubusercontent.com/yaohjana/money-fountain/refs/heads/rates/rates.json';
-    const pollInterval = 5 * 60 * 1000;
-    let checkingRates = false, ratesFailed = false, receivedRate = false;
-    let waitingQuote = null, lastAttempt = 0;
-    const fileClock = new Intl.DateTimeFormat('sv-SE', {
-      timeZone:'Asia/Taipei', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'
-    });
-
-    function validQuote(candidate) {
-      if (candidate?.provider !== 'cc' || !Number.isSafeInteger(candidate.fetchedAt) ||
-          candidate.fetchedAt <= 0 || candidate.fetchedAt > Date.now()+300000) return false;
-      if (!Number.isSafeInteger(candidate.fileTime) || candidate.fileTime < builtInQuote.fileTime ||
-          candidate.fileTime > candidate.fetchedAt+300000) return false;
-      const rates = candidate.rates;
-      return rates?.TWD === 1 && currencies.every(c => Number.isFinite(rates[c]) &&
-        rates[c] > builtInQuote.rates[c] / 10 && rates[c] < builtInQuote.rates[c] * 10);
-    }
-    function loadMoneySources() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(rateStore));
-        if (validQuote(saved)) { quote = saved; fx = quote.rates; }
-      } catch {}
-      try {
-        const saved = JSON.parse(localStorage.getItem(inputStore));
-        for (const key of moneyFields) {
-          const input = saved?.[key];
-          if (input && currencies.includes(input.code) && Number.isFinite(input.value) &&
-              (key==='netWorth' || (key==='wish' ? input.value>0 : input.value>=0)) &&
-              Number.isFinite(input.value * fx[input.code])) originalAmounts[key] = input;
-        }
-        revalueInputs();
-      } catch {}
-    }
-    function rememberInput(key, raw) {
-      if (currency === 'TWD') delete originalAmounts[key];
-      else originalAmounts[key] = {code:currency, value: Number(raw)};
-    }
-    function revalueInputs() {
-      for (const [key,{code,value}] of Object.entries(originalAmounts)) state[key] = value * fx[code];
-    }
-
-    function renderQuotes() {
-      const btn = $('updateRates');
-      btn.disabled = checkingRates || !webRates;
-      btn.setAttribute('aria-busy',String(checkingRates));
-      const info = $('rateNote');
-      let status;
-      if (!webRates) status = tr('網站版可自動更新');
-      else if (waitingQuote) status = tr('輸入完成後套用');
-      else if (checkingRates) status = tr('查詢中');
-      else if (!navigator.onLine) status = tr('離線');
-      else if (ratesFailed) status = tr('暫時無法更新');
-      else status = tr('定期更新');
-      const saved = !receivedRate || !navigator.onLine || ratesFailed;
-      const label = !quote.fetchedAt ? tr('內建參考值') : saved ? tr('上次儲存') : tr('資料擷取');
-      info.toggleAttribute('data-saved',saved);
-      info.textContent = status + ' · ' + label + (quote.fetchedAt ? ' ' +
-        new Date(quote.fetchedAt).toLocaleString(locale,{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}) : '');
-      $('quoteTime').textContent = tr('報價時間')+' '+
-        fileClock.format(quote.fileTime)+' ('+tr('臺灣時間')+')';
-      const pairs = $('fxPairs');
-      for (const code of currencies) {
-        let option = pairs.querySelector('[data-code="'+code+'"]');
-        if (!option) {
-          option = document.createElement('button');
-          option.type = 'button';
-          option.dataset.code = code;
-          const unit = document.createElement('span');
-          unit.textContent = '1 ' + code;
-          option.append(unit, document.createElement('b'));
-          option.addEventListener('click', () => {
-            $('incomeCurrency').value = code;
-            $('incomeCurrency').dispatchEvent(new Event('change'));
-          });
-          pairs.appendChild(option);
-        }
-        const priceText = 'NT$' + fx[code].toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:6});
-        option.lastElementChild.textContent = priceText;
-        option.title = tr('以 {0} 顯示',tr(code));
-        option.setAttribute('aria-pressed',String(currency===code));
-        option.setAttribute('aria-label','1 '+code+' ≈ '+priceText+' · '+option.title);
-      }
-    }
-
-    function applyWaitingQuote() {
-      if (!waitingQuote || document.activeElement?.matches('input[type=number]')) return;
-      const next = waitingQuote;
-      waitingQuote = null;
-      const changed = currencies.some(code=>next.rates[code] !== fx[code]);
-      if (changed) tick(); // 先用舊匯率結算至此刻，匯差不算新進帳。
-      quote = next;
-      receivedRate = true;
-      try { localStorage.setItem(rateStore,JSON.stringify(quote)); } catch {}
-      if (!changed) { renderQuotes(); return; }
-      const oldLevel = levelOfNetWorth(state.netWorth).level;
-      fx = quote.rates;
-      revalueInputs();
-      if (selectedLadderLv === oldLevel) selectedLadderLv = levelOfNetWorth(state.netWorth).level;
-      setCurrencyUI();
-      setText($('coverLabel'),tr('被動收入可支付的生活費比例（假設每月 25,000 元）'));
-      rebuildTables();
-      latest = compute();
-      renderRates(latest);
-      const base = pullSession(latest.perSec);
-      lastDollar = Math.floor(exchange(base)+1e-10);
-      cleared = Math.max(cleared,lastDollar);
-      currentAmount = '';
-      tick();
-      fitAmount();
-    }
-
-    async function updateExchangeRates(force = false) {
-      if (!webRates || document.hidden || checkingRates || !navigator.onLine ||
-          (!force && Date.now()-lastAttempt < pollInterval)) { renderQuotes(); return; }
-      lastAttempt = Date.now();
-      checkingRates = true;
-      renderQuotes();
-      const controller = new AbortController();
-      const timeout = setTimeout(()=>controller.abort(),9000);
-      try {
-        const res = await fetch(rateURL,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
-          redirect:'error',signal:controller.signal});
-        if (!res.ok) throw new Error('No rates');
-        const next = await res.json();
-        // 排程可能延遲。超過六小時的快照仍可離線參考，介面會標示更新失敗。
-        const current = waitingQuote || quote;
-        if (!validQuote(next) ||
-            next.fetchedAt < current.fetchedAt || next.fileTime < current.fileTime)
-          throw new Error('Invalid or stale rates');
-        waitingQuote = next;
-        ratesFailed = Date.now()-next.fileTime > 6*3600000;
-      } catch {
-        ratesFailed = true;
-      } finally {
-        clearTimeout(timeout);
-        checkingRates = false;
-      }
-      applyWaitingQuote();
-      renderQuotes();
-    }
-    function bindQuotes() {
-      $('updateRates').addEventListener('click',()=>updateExchangeRates(true));
-      if (!webRates) return;
-      document.addEventListener('focusout',()=>{ if(waitingQuote) setTimeout(applyWaitingQuote,0); });
-      window.addEventListener('online',()=>updateExchangeRates(true));
-      window.addEventListener('offline',renderQuotes);
-      document.addEventListener('visibilitychange',()=>{ if (!document.hidden) updateExchangeRates(); });
-      setInterval(()=>{ if (!document.hidden) updateExchangeRates(true); },pollInterval);
-      updateExchangeRates();
     }
 
     function rebuildTables() {
@@ -2052,8 +1821,8 @@
       $('wishName').value = wishLabel();
       renderRates(compute());
       clearGains();
-      // 既有累計只換算顯示，不因切換幣別重複發幣或觸發里程碑。
-      lastDollar = Math.floor(exchange(pullSession(latest.perSec)) + 1e-10);
+      // 切換語言後保留既有累積，避免重複發幣。
+      lastDollar = Math.floor(pullSession(latest.perSec) + 1e-10);
       cleared = lastDollar;
       pendingMark = null;
       currentAmount = '';
@@ -2386,7 +2155,6 @@
         short: '生存防守',
         min: -Infinity,
         max: 320000,
-        rangeLabel: '< 32萬（原書 < US$1萬）',
         freedom: '正在累積第一桶安全氣囊。每一筆突發帳單（機車維修、罰單）都很有感，先把現金流穩住最重要。',
         problem: '流動性不足與高利負債風險。這階段最怕為了求快去借錢投資或陷入分期卡循。',
         action: '建立 3–6 個月緊急預備金放高利活存、優先清掉利率 > 5% 的債務，把心力放在提升本業薪資。'
@@ -2397,7 +2165,6 @@
         short: '全聯自由',
         min: 320000,
         max: 3200000,
-        rangeLabel: '32萬 – 320萬（US$1萬–10萬）',
         freedom: '逛全聯、好市多或超商買鮮奶水果、手搖飲加料不用猶豫，也不必非得等即期品 65 折貼紙。',
         problem: '單靠省錢天花板太低，容易陷入「很努力省卻存很慢」的疲勞期。',
         action: '開源 > 節流！透過技能升級、跳槽、副業拉高主動收入，同時每月定期定額大盤／市值型 ETF 啟動複利。'
@@ -2408,7 +2175,6 @@
         short: '餐廳自由',
         min: 3200000,
         max: 32000000,
-        rangeLabel: '320萬 – 3,200萬（US$10萬–100萬）',
         freedom: '想吃屋馬、饗饗、無菜單日料或請家人吃頓好料，看菜單只看想吃什麼，不再先瞄右邊價格。',
         problem: '資產配置與情緒紀律。這階段市場一天波動可能超過你半個月薪水，過度單押或頻繁進出最傷複利。',
         action: '做好股債／房產資產配置、善用勞退自提 6% 節稅，讓資產複利自然把你推向下一階。'
@@ -2419,7 +2185,6 @@
         short: '旅遊自由',
         min: 32000000,
         max: 320000000,
-        rangeLabel: '3,200萬 – 3.2億（US$100萬–1,000萬）',
         freedom: '飛日本歐洲說走就走、升等商務艙或挑好飯店不必心疼，擁有高度的時間與工作選擇權。',
         problem: '資產過度集中（如單一科技股或高槓桿房產）與稅務效率，以及界定屬於自己的「夠了」。',
         action: '分散單一標的風險、規劃股利所得稅與海外所得基本稅額，開始把部分金錢換回健康與珍貴時間。'
@@ -2430,7 +2195,6 @@
         short: '居住自由',
         min: 320000000,
         max: 3200000000,
-        rangeLabel: '3.2億 – 32億（US$1,000萬–1億）',
         freedom: '大安森林公園第一排、信義計畫區或海景宅，挑房子只看喜不喜歡與生活品質，不看房貸成數。',
         problem: '資產保護、家族治理與跨世代傳承，避免財富因稅務或糾紛縮水。',
         action: '善用生前贈與免稅額、遺產稅規劃與信託架構，將核心精力投入熱愛的事與家庭陪伴。'
@@ -2441,7 +2205,6 @@
         short: '影響力自由',
         min: 3200000000,
         max: Infinity,
-        rangeLabel: '32億以上（US$1億+）',
         freedom: '足以資助一座圖書館、成立基金會或扶植台灣新創產業，用資本形塑你相信的未來。',
         problem: '如何讓龐大資源產生長遠且正向的社會影響力，同時維持治理透明與永續。',
         action: '建立家族辦公室或公益信託，把焦點放在教育、環境、文化或社會創新的長期遺產。'
@@ -2720,18 +2483,16 @@
     const twMoney = new Intl.NumberFormat('zh-TW', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     function formatMoney(n) {
       if (!Number.isFinite(n)) n = 0;
-      return minorDigits() ? twMoney.format(exchange(n)) : Math.round(exchange(n)).toLocaleString('en-US');
+      return twMoney.format(n);
     }
-    function formatRate(value) {
-      const n = exchange(value);
+    function formatRate(n) {
       if (!Number.isFinite(n) || n <= 0) return '0';
       if (n >= 1) return twMoney.format(n);
       if (n < .0001) return '<0.0001';
       if (n >= 0.01) return n.toFixed(3);
       return n.toFixed(4);
     }
-    function formatGain(value) {
-      const n = exchange(value);
+    function formatGain(n) {
       if (n >= 1) return twMoney.format(n);
       if (n < .0001) return '<0.0001';
       return n.toFixed(4);
@@ -2740,7 +2501,7 @@
       if (String(raw).trim() === '') return 0;
       const n = Number(raw);
       if (!Number.isFinite(n) || n < 0) return 0;
-      return toBase(n);
+      return n;
     }
     function setText(el, text) {
       if (el && el.textContent !== text) el.textContent = text;
@@ -2784,7 +2545,6 @@
     }
     function save() {
       try {
-        localStorage.setItem(inputStore,JSON.stringify(originalAmounts));
         localStorage.setItem(STORE.active, String(state.active));
         localStorage.setItem(STORE.passive, String(state.passive));
         localStorage.setItem(STORE.sound, state.sound ? '1' : '0');
@@ -3088,7 +2848,7 @@
       setText($('passiveShare'), pct(passivePct));
       for (const key of ['active', 'passive']) {
         const value = state[key];
-        setText($(key+'Value'), (exchange(value)>=1e8 ? compactPrice(value) : price(value)) + tr('／年'));
+        setText($(key+'Value'), (value>=1e8 ? compactPrice(value) : price(value)) + tr('／年'));
       }
       $('ring').style.background = !yearly ? '#35455b' : !activePct ? 'var(--aqua)' : !passivePct ? 'var(--gold)' :
         `conic-gradient(var(--gold) 0 ${activePct}%, var(--aqua) ${activePct}% 100%)`;
@@ -5360,7 +5120,7 @@
       latest = snapshot;
       const session = pullSession(snapshot.perSec);
       const byCoin = state.gainMode === 'coin';
-      const cents = Math.floor(exchange(session)*100+1e-8);
+      const cents = Math.floor(session*100+1e-8);
       const dollar = Math.floor(cents/100);
       const sessionText = twMoney.format(cents/100);
       const nowMs = snapshot.now.getTime();
@@ -5421,7 +5181,7 @@
           $('liveSession').animate([{color:'#ffcb5c'}, {color:'#eff5ff'}],420);
         }
       }
-      const celebrated = checkMilestone(exchange(session));
+      const celebrated = checkMilestone(session);
       if (pendingAway) {
         const away = pendingAway;
         pendingAway = null;
@@ -5492,7 +5252,6 @@
     function bindIncome(input, key) {
       input.addEventListener('input', () => {
         state[key] = readMoney(input.value);
-        rememberInput(key, Math.max(0, Number(input.value) || 0));
         save();
         latest = compute();
         pullSession(latest.perSec);
@@ -5784,7 +5543,6 @@
 
     function init() {
       loadState();
-      loadMoneySources();
       bindCopy();
       latest = compute();
       bindInstall();
@@ -5867,7 +5625,6 @@
           if (!btn) return;
           const which = box.dataset.target;
           const value = Number(btn.dataset.value);
-          delete originalAmounts[which];
           state[which] = value;
           (which === 'active' ? activeInput : passiveInput).value = inputMoney(value);
           save();
@@ -5880,13 +5637,11 @@
       $('wishChips').addEventListener('click', (event) => {
         const btn = event.target.closest('button');
         if (!btn) return;
-        delete originalAmounts.wish;
         state.customWish = false;
         setWish(Number(btn.dataset.wish), btn.dataset.name);
       });
       wishInput.addEventListener('input', () => {
         if (readMoney(wishInput.value) > 0) {
-          rememberInput('wish',wishInput.value);
           setWish(readMoney(wishInput.value), state.wishName);
         }
       });
@@ -5903,8 +5658,7 @@
       $('resetSession').addEventListener('click', resetSession);
       $('netWorthInput').addEventListener('input', () => {
         const raw = $('netWorthInput').value.trim();
-        rememberInput('netWorth',raw);
-        state.netWorth = raw === '' || !Number.isFinite(Number(raw)) ? 0 : toBase(Number(raw));
+        state.netWorth = raw === '' || !Number.isFinite(Number(raw)) ? 0 : Number(raw);
         selectedLadderLv = levelOfNetWorth(state.netWorth).level;
         save();
         renderLadder();
@@ -5913,7 +5667,6 @@
       $('nwChips').addEventListener('click', (event) => {
         const btn = event.target.closest('button');
         if (!btn) return;
-        delete originalAmounts.netWorth;
         state.netWorth = Number(btn.dataset.nw);
         $('netWorthInput').value = inputMoney(state.netWorth);
         selectedLadderLv = levelOfNetWorth(state.netWorth).level;
@@ -5990,7 +5743,6 @@
         if (savedTab && document.getElementById(`view-${savedTab}`)) startTab = savedTab;
       } catch (err) { /* 用預設分頁 */ }
       showTab(startTab);
-      bindQuotes();
       setInterval(() => { if (!document.hidden) tick(); }, 100);
       motionSetting.addEventListener?.('change', updateMotion);
       updateMotion();

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1422">
+  <title>使用指南 · 金錢噴泉</title>
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./assets/guide.css">
+  <script defer src="./assets/guide-copy.js"></script>
+  <script defer src="./assets/guide.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h1m5 0h10M4 12h1m5 0h10M4 18h1m5 0h10"/></symbol>
+    <symbol id="retry" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="./moneymoney.html" class="brand"><img src="./assets/icon-192.png" width="35" height="35" alt=""><span data-i="brand">金錢噴泉</span></a>
+      <span class="notice" data-i="notice">本程式僅供娛樂，不代表任何金錢與意義。以台灣資料為主，僅顯示新台幣。</span>
+      <div class="tools">
+        <select id="lang" aria-label="語言">
+          <option value="zh-TW">繁體中文</option><option value="en">English</option>
+          <option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option>
+        </select>
+        <a href="./moneymoney.html" class="back"><svg class="rev"><use href="#arrow"/></svg><span data-i="back">回主程式</span></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1 data-i="guide">使用指南</h1>
+      <p data-i="intro">挑一個情境，換成自己的數字。試算與示範都不會改動你的帳本。</p>
+    </div>
+    <div class="layout">
+      <nav>
+        <div class="menu-title"><svg><use href="#list"/></svg><span data-i="menu">10 個應用情境</span></div>
+        <div id="toc"></div>
+        <label class="compact"><svg><use href="#list"/></svg><select id="picker" aria-label="10 個應用情境"></select></label>
+      </nav>
+      <article>
+        <div class="hero">
+          <img id="art" alt="" width="1672" height="941">
+          <div class="story">
+            <div class="counter"><span id="marker"></span><i></i><span id="topic"></span></div>
+            <h2 id="headline" tabindex="-1"></h2>
+            <p id="lead"></p>
+            <a id="ref" href="https://www.cna.com.tw/news/afe/202606110046.aspx" target="_blank" rel="noopener noreferrer" data-i="ref">中央社 · 2026 年台灣富豪榜 ↗</a>
+            <a id="pension" href="https://www.bli.gov.tw/0012942.htm" target="_blank" rel="noopener noreferrer" data-i="pension" hidden>勞保局 · 勞工退休金查詢及試算 ↗</a>
+          </div>
+        </div>
+        <div class="body">
+          <section>
+            <div class="row">
+              <h3 data-i="edit">試算一下</h3><small>NT$</small>
+              <button id="reset"><svg><use href="#retry"/></svg><span data-i="reset">重設範例</span></button>
+            </div>
+            <div id="fields"></div>
+            <p id="error" hidden role="alert"></p>
+            <div id="results" aria-live="polite" aria-atomic="true"></div>
+          </section>
+          <section class="steps">
+            <h3 data-i="how">跟著做</h3>
+            <ol><li id="step"></li><li id="try"></li></ol>
+          </section>
+          <div class="row actions">
+            <button id="play"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor"/></svg><span data-i="play">用這組數字試玩</span></button>
+            <button id="next"><span data-i="next">下一個情境</span><svg><use href="#arrow"/></svg></button>
+          </div>
+          <p id="note"></p>
+        </div>
+      </article>
+    </div>
+    <footer><span data-i="limit">均攤試算不代表實際入帳時間。支出請含稅費，長期試算未計通膨或資產漲跌。</span><span>Developed by Dennis.Z @2026 v1.0</span></footer>
+  </main>
+  <dialog id="preview" aria-labelledby="demoTitle">
+    <div class="demo-head">
+      <strong id="demoTitle" data-i="demo">試用模式</strong>
+      <span id="demoNote"></span>
+      <button id="close" autofocus><span data-i="close">回指南</span><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+    </div>
+    <div id="frame"></div>
+  </dialog>
+</body>
+</html>

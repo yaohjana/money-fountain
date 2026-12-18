@@ -16,13 +16,13 @@ const fortuneStudio = (() => {
   const preview = () => $('tipPreview');
   function remember() {
     try {
-      localStorage.setItem(savedKey,JSON.stringify({art:selected,tent:isTent(),action:$('tipInclude').checked}));
+      appStorage().setItem(savedKey,JSON.stringify({art:selected,tent:isTent(),action:$('tipInclude').checked}));
     } catch {}
   }
 
   function bind() {
     try {
-      const saved = JSON.parse(localStorage.getItem(savedKey));
+      const saved = JSON.parse(appStorage().getItem(savedKey));
       if (saved?.art === plain || sceneIds.includes(saved?.art)) selected=saved.art;
       if (saved?.tent === false) document.querySelector('input[value="flat"][name="tipLayout"]').checked=true;
       if (saved?.action === false) $('tipInclude').checked=false;

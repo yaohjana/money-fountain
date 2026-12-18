@@ -5,6 +5,7 @@
 !/.nojekyll
 !/README.md
 !/index.html
+!/guide.html
 !/moneymoney.html
 !/manifest*.webmanifest
 !/sw.js
@@ -12,6 +13,7 @@
 !/assets/
 /assets/*
 !/assets/*.js
+!/assets/guide.css
 !/assets/*.png
 !/assets/*.wav
 !/assets/*.svg

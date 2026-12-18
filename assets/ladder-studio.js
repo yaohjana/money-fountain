@@ -42,7 +42,7 @@ const ladderStudio = (() => {
   function renderLife(cur) {
     if (saved && (Date.now()-saved.time >= week || saved.time > Date.now())) {
       saved = null;
-      try { localStorage.removeItem(choiceKey); } catch {}
+      try { appStorage().removeItem(choiceKey); } catch {}
     }
     if (cur.level !== lastLevel) {
       answered = saved?.level === cur.level ? saved.answer : '';
@@ -69,9 +69,9 @@ const ladderStudio = (() => {
     if (bound) return;
     bound = true;
     try {
-      const id = localStorage.getItem(artKey);
+      const id = appStorage().getItem(artKey);
       if (id === classic || sceneIds.includes(id)) artPreference = id;
-      const record = JSON.parse(localStorage.getItem(choiceKey));
+      const record = JSON.parse(appStorage().getItem(choiceKey));
       if (record && Number.isSafeInteger(record.time) && [...lifeButtons()].some(b=>b.dataset.life===record.answer)) saved = record;
     } catch {}
     for (const button of lifeButtons()) {
@@ -85,8 +85,8 @@ const ladderStudio = (() => {
       const next = saved?.level === cur.level && saved.answer === answered ? null :
         {level:cur.level,answer:answered,time:Date.now()};
       try {
-        if (next) localStorage.setItem(choiceKey,JSON.stringify(next));
-        else localStorage.removeItem(choiceKey);
+        if (next) appStorage().setItem(choiceKey,JSON.stringify(next));
+        else appStorage().removeItem(choiceKey);
         saved = next;
         renderLife(cur);
       } catch { toast(tr('無法儲存，設定僅在本次有效')); }
@@ -102,7 +102,7 @@ const ladderStudio = (() => {
   function chooseArt(id) {
     artPreference = id;
     try {
-      if (id) localStorage.setItem(artKey,id); else localStorage.removeItem(artKey);
+      if (id) appStorage().setItem(artKey,id); else appStorage().removeItem(artKey);
     } catch {}
     render(levelOfNetWorth(state.netWorth));
   }

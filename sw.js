@@ -3,10 +3,11 @@
 // 更新插畫、程式或配樂時調高版本。同一台主機的其他網站保留原本的快取。
 const scopeURL = new URL(self.registration.scope);
 const prefix = 'money-fountain:' + scopeURL.pathname + ':';
-const cacheName = prefix + 'v11';
+const cacheName = prefix + 'v12';
 const entry = 'moneymoney.html';
 const core = [
-  entry, 'manifest.webmanifest', 'coin.mp3', 'assets/blessing.wav',
+  entry, 'guide.html', 'assets/guide.js', 'assets/guide-copy.js', 'assets/guide.css',
+  'manifest.webmanifest', 'coin.mp3', 'assets/blessing.wav',
   'assets/languages.js', 'assets/classic-tips.js', 'assets/card-art.js',
   'assets/ladder-studio.js', 'assets/fortune-studio.js',
   ...['en','zh-CN','ja','ko'].map(code => 'manifest.' + code + '.webmanifest'),

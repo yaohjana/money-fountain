@@ -12,6 +12,23 @@
 - 點「製作小卡」選用 15 款意象或經典階梯，預覽並下載 1080 × 1620 的 PNG。小卡預設隱藏實際淨資產，仍會顯示財富等級和解鎖項目。生活檢視的回答不會分享到小卡。
 - 用手機或電腦開啟網站，點「安裝」依瀏覽器指引操作。首次連線並完成快取後可離線開啟。
 
+## [使用指南](https://yaohjana.github.io/money-fountain/guide.html)
+
+點上方的「指南」，選擇情境後調整金額。按「用這組數字試玩」會開啟獨立示範，關閉後就會捨棄示範中的修改。指南內的試算值只保留到離開或重新載入頁面，網址只標記情境。
+
+| 情境 | 可以觀察什麼 |
+| --- | --- |
+| [台灣首富的進帳速度](https://yaohjana.github.io/money-fountain/guide.html#wealth) | 分開調整淨資產和年收入，觀察每秒進帳。身家參考[中央社報導](https://www.cna.com.tw/news/afe/202606110046.aspx)的 2026 年 6 月榜單，收入為假設。 |
+| [退休生活費](https://yaohjana.github.io/money-fountain/guide.html#retirement) | 比較總收入與生活費，也可單看被動收入涵蓋率。另有[勞保局退休金試算](https://www.bli.gov.tw/0012942.htm)。 |
+| [加薪前後比較](https://yaohjana.github.io/money-fountain/guide.html#raise) | 每月加薪對全年收入與進帳速度的影響。 |
+| [接案與副業時薪](https://yaohjana.github.io/money-fountain/guide.html#side-job) | 副業淨收入除以實際工時後的時薪。 |
+| [休息一段時間](https://yaohjana.github.io/money-fountain/guide.html#break) | 暫停工作時，可用現金能填補幾個月的缺口。 |
+| [股利縮水測試](https://yaohjana.github.io/money-fountain/guide.html#dividends) | 減配對平均月收入與結餘的影響。 |
+| [家庭房貸負擔](https://yaohjana.github.io/money-fountain/guide.html#mortgage) | 房貸本息占家庭收入的比例及每月結餘。 |
+| [旅行基金倒數](https://yaohjana.github.io/money-fountain/guide.html#travel) | 比較賺到旅費和實際存到旅費的時間。 |
+| [下一階財富目標](https://yaohjana.github.io/money-fountain/guide.html#ladder) | 以淨資產和固定月儲蓄估算升階時間。 |
+| [安心改善生活](https://yaohjana.github.io/money-fountain/guide.html#comfort) | 預留儲蓄後，看看每月還有多少改善生活的空間。 |
+
 ## 今日錦囊
 
 「看解籤」會打開目前這一則，「搖一搖」才會換一則。每輪會輪流抽取各主題，抽完整副才重新洗牌。切換語言和做小卡都會保留當前錦囊。

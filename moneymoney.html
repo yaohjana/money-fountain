@@ -13,9 +13,20 @@
   <script>
     // 本機直接開檔時，避免瀏覽器請求不支援的 file:// 安裝資訊。
     const supportedLanguages = ['zh-TW','en','zh-CN','ja','ko'];
+    // The guide opens an isolated copy of the real UI. Never read or write the
+    // user's financial records, tips or card preferences in that frame.
+    const isGuidePreview = window.parent !== window && location.hash === '#guide-preview';
+    const previewValues = new Map();
+    const previewStore = {
+      getItem: key => previewValues.get(key) ?? null,
+      setItem: (key,value) => previewValues.set(key,String(value)),
+      removeItem: key => previewValues.delete(key)
+    };
+    function appStorage() { return isGuidePreview ? previewStore : localStorage; }
+    let basicMonthly = 25000;
     function initialLanguage() {
       try {
-        const stored = localStorage.getItem('moneyClock.language');
+        const stored = appStorage().getItem('moneyClock.language');
         if (supportedLanguages.includes(stored)) return stored;
       } catch {}
       for (const tag of navigator.languages || [navigator.language]) {
@@ -1358,6 +1369,30 @@
       .tip-save .icon, .tip-print-options label .icon, .fortune-buttons .icon { display: none; }
     }
 
+    #guideLink { text-decoration: none; color: var(--aqua); font-size: 14px; gap: 6px; padding-inline: 11px; white-space: nowrap; }
+    #guideLink .icon { width: 19px; height: 19px; }
+    @media (min-width:981px) and (max-width:1050px) {
+      .top-inner { width: 97%; gap: 8px; }
+      .top-inner .top-actions { gap: 4px; }
+      .top-actions .tool { min-width: 35px; }
+    }
+    @media (max-width:440px) {
+      html:lang(zh) .top-actions #installApp>span { display: none; }
+      html:lang(zh) .top-actions #installApp { padding-inline: 0; }
+      .top-actions .tool { min-width: clamp(29px,8.5vw,36px); }
+      .top-actions { gap: 3px; }
+    }
+    @media (max-width:1319px) {
+      #guideLink { flex-direction: column; gap: 0; font-size: 10px; line-height: 1.2; padding: 0; }
+      #guideLink .icon { width: 16px; height: 16px; }
+    }
+    @media (min-width:1320px) and (max-width:1550px) {
+      #musicToggle #musicText, #installApp .app-word { display: none; }
+      .top-actions #musicToggle { padding-inline: 0; }
+    }
+    @media (max-width:380px) {
+      html:lang(zh) .entertainment-notice { word-break: normal; text-wrap: pretty; }
+    }
     #tipSheet { display: none; }
     @page tipPaper { size: A4 portrait; margin: 10mm; }
     @media print {
@@ -1441,6 +1476,9 @@
           <button type="button" role="tab" id="tab-wish" data-tab="wish" aria-controls="view-wish" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-wish"/></svg>許願</button>
         </nav>
         <div class="top-actions">
+          <a id="guideLink" href="./guide.html" class="tool" aria-label="使用指南" title="使用指南">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1Zm0 0v14M5.5 9l3 .5m-3 3 3 .5m7-3.5 3-.5m-3 4 3-.5"/></svg><span>指南</span>
+          </a>
           <label class="tool language-picker">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg>
             <span id="languageCode" aria-hidden="true">繁</span>
@@ -1902,7 +1940,7 @@
     <div class="gallery-top">
       <h2 id="sceneHeading">全部場景</h2><span id="sceneCount"></span>
       <button type="button" class="btn-ghost" id="randomScene"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>隨機挑選</button>
-      <button type="button" class="tool" id="closeScenes" aria-label="關閉場景選單" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <button type="button" class="tool" id="closeScenes" aria-label="關閉場景選單" data-dialog-focus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <div id="sceneGrid" role="group" aria-label="選擇進帳場景"></div>
   </dialog>
@@ -1913,7 +1951,7 @@
         <img src="assets/icon-192.png" alt="" width="62" height="62">
         <div><h2 id="installTitle">安裝金錢噴泉</h2><p>點一下圖示，隨時查看進帳。</p></div>
       </div>
-      <button type="button" class="tool" id="installClose" aria-label="關閉安裝說明" autofocus><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button>
+      <button type="button" class="tool" id="installClose" aria-label="關閉安裝說明" data-dialog-focus><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button>
       <p id="installHint" role="status" hidden></p>
       <button type="button" id="installNow" class="btn-primary" hidden><svg aria-hidden="true" class="icon"><use href="#i-install"/></svg><span id="installLabel">立即安裝</span></button>
       <div class="install-devices" id="installDevices" role="group" aria-label="選擇安裝裝置">
@@ -1960,7 +1998,7 @@
           <p id="fortuneAction"></p>
         </div>
         <div class="fortune-buttons">
-          <button type="button" class="btn-ghost" id="fortuneAgain" autofocus>
+          <button type="button" class="btn-ghost" id="fortuneAgain" data-dialog-focus>
             <svg aria-hidden="true" class="icon"><use href="#i-refresh"/></svg>再搖一次
           </button>
           <button type="button" class="btn-primary" id="makeTipCard" aria-haspopup="dialog" aria-controls="tipStudio">
@@ -1977,7 +2015,7 @@
     <div class="tip-editor">
       <header class="tip-head">
         <h2 id="tipStudioTitle"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>製作錦囊小卡</h2>
-        <button type="button" class="tool" id="tipClose" aria-label="關閉小卡編輯器" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button type="button" class="tool" id="tipClose" aria-label="關閉小卡編輯器" data-dialog-focus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       </header>
       <div class="tip-body">
         <div class="tip-proof">
@@ -2068,7 +2106,7 @@
         btn.textContent = price(+btn.dataset.value/(monthly?12:1))+tr(monthly?'／月':'／年');
       }
     }
-    const amountTokens = {sym:()=> 'NT$', ccy:()=> 'TWD', basic:()=>price(25000), raise:()=>price(10000)};
+    const amountTokens = {sym:()=> 'NT$', ccy:()=> 'TWD', basic:()=>price(basicMonthly), raise:()=>price(10000)};
     const copyIndex = {'zh-TW':4, en:0, 'zh-CN':1, ja:2, ko:3};
     const compactEN = new Intl.NumberFormat('en', {notation:'compact',maximumFractionDigits:2});
     function tr(text, ...values) {
@@ -2115,7 +2153,7 @@
       $('language').addEventListener('change', e => {
         if (e.target.value === locale) return;
         locale = e.target.value;
-        try { localStorage.setItem('moneyClock.language',locale); } catch {}
+        try { appStorage().setItem('moneyClock.language',locale); } catch {}
         applyLanguage();
         refreshLanguage();
       });
@@ -2885,57 +2923,57 @@
 
     function loadState() {
       try {
-        const active = localStorage.getItem(STORE.active);
-        const passive = localStorage.getItem(STORE.passive);
-        const sound = localStorage.getItem(STORE.sound);
-        const wish = localStorage.getItem(STORE.wish);
-        const wishName = localStorage.getItem(STORE.wishName);
+        const active = appStorage().getItem(STORE.active);
+        const passive = appStorage().getItem(STORE.passive);
+        const sound = appStorage().getItem(STORE.sound);
+        const wish = appStorage().getItem(STORE.wish);
+        const wishName = appStorage().getItem(STORE.wishName);
         if (active != null && active !== '' && Number.isFinite(Number(active))) state.active = Math.max(0, Number(active));
         if (passive != null && passive !== '' && Number.isFinite(Number(passive))) state.passive = Math.max(0, Number(passive));
         if (sound != null) state.sound = sound === '1';
         if (wish != null && Number.isFinite(Number(wish)) && Number(wish) > 0) state.wish = Number(wish);
         if (wishName) {
           state.wishName = wishName;
-          state.customWish = localStorage.getItem(STORE.customWish) === '1' ||
+          state.customWish = appStorage().getItem(STORE.customWish) === '1' ||
             (!['自訂願望','這個願望'].includes(wishName) && ![...$('wishChips').children].some(b => b.dataset.name === wishName));
         }
-        const music = localStorage.getItem(STORE.music);
+        const music = appStorage().getItem(STORE.music);
         const mapped = LEGACY_MUSIC[music] || music;
         if (mapped && TRACKS.some((track) => track.id === mapped)) state.music = mapped;
-        const netWorth = localStorage.getItem(STORE.netWorth);
+        const netWorth = appStorage().getItem(STORE.netWorth);
         if (netWorth != null && netWorth !== '' && Number.isFinite(Number(netWorth))) state.netWorth = Number(netWorth);
-        const saveRate = localStorage.getItem(STORE.saveRate);
+        const saveRate = appStorage().getItem(STORE.saveRate);
         if (saveRate != null && Number.isFinite(Number(saveRate))) state.saveRate = clamp(Number(saveRate), 5, 80);
-        const returnRate = localStorage.getItem(STORE.returnRate);
+        const returnRate = appStorage().getItem(STORE.returnRate);
         if (returnRate != null && Number.isFinite(Number(returnRate))) state.returnRate = clamp(Number(returnRate), 0, 12);
-        const privacyCard = localStorage.getItem(STORE.privacyCard);
+        const privacyCard = appStorage().getItem(STORE.privacyCard);
         if (privacyCard === '0') state.privacyCard = false;
-        const age = localStorage.getItem(STORE.age);
+        const age = appStorage().getItem(STORE.age);
         if (age && TW.ages.some((item) => item.key === age)) state.age = age;
-        const sex = localStorage.getItem(STORE.sex);
+        const sex = appStorage().getItem(STORE.sex);
         if (sex && TW.sexes.some((item) => item.key === sex)) state.sex = sex;
-        const scene = localStorage.getItem(STORE.scene);
+        const scene = appStorage().getItem(STORE.scene);
         if (scene && Object.hasOwn(SCENES, scene)) state.scene = scene;
-        if (localStorage.getItem(STORE.gainMode) === 'coin') state.gainMode = 'coin';
+        if (appStorage().getItem(STORE.gainMode) === 'coin') state.gainMode = 'coin';
       } catch (err) { /* 沒有儲存也沒關係 */ }
     }
     function save() {
       try {
-        localStorage.setItem(STORE.active, String(state.active));
-        localStorage.setItem(STORE.passive, String(state.passive));
-        localStorage.setItem(STORE.sound, state.sound ? '1' : '0');
-        localStorage.setItem(STORE.wish, String(state.wish));
-        localStorage.setItem(STORE.customWish, state.customWish ? '1' : '0');
-        localStorage.setItem(STORE.wishName, state.wishName);
-        localStorage.setItem(STORE.music, state.music);
-        localStorage.setItem(STORE.netWorth, String(state.netWorth));
-        localStorage.setItem(STORE.saveRate, String(state.saveRate));
-        localStorage.setItem(STORE.returnRate, String(state.returnRate));
-        localStorage.setItem(STORE.privacyCard, state.privacyCard ? '1' : '0');
-        localStorage.setItem(STORE.age, state.age);
-        localStorage.setItem(STORE.sex, state.sex);
-        localStorage.setItem(STORE.scene, state.scene);
-        localStorage.setItem(STORE.gainMode, state.gainMode);
+        appStorage().setItem(STORE.active, String(state.active));
+        appStorage().setItem(STORE.passive, String(state.passive));
+        appStorage().setItem(STORE.sound, state.sound ? '1' : '0');
+        appStorage().setItem(STORE.wish, String(state.wish));
+        appStorage().setItem(STORE.customWish, state.customWish ? '1' : '0');
+        appStorage().setItem(STORE.wishName, state.wishName);
+        appStorage().setItem(STORE.music, state.music);
+        appStorage().setItem(STORE.netWorth, String(state.netWorth));
+        appStorage().setItem(STORE.saveRate, String(state.saveRate));
+        appStorage().setItem(STORE.returnRate, String(state.returnRate));
+        appStorage().setItem(STORE.privacyCard, state.privacyCard ? '1' : '0');
+        appStorage().setItem(STORE.age, state.age);
+        appStorage().setItem(STORE.sex, state.sex);
+        appStorage().setItem(STORE.scene, state.scene);
+        appStorage().setItem(STORE.gainMode, state.gainMode);
       } catch (err) {
         setText($('storageNotice'), tr("無法儲存，設定僅在本次有效"));
         setText($('incomeLead'), tr("瀏覽器未允許儲存資料，這次輸入的數字會在重新開啟網頁後還原。"));
@@ -3232,7 +3270,6 @@
       setText($('beacon'), yearly ? tr("即時進帳中") : tr("尚無收入"));
       setText($('livePerSec'), (yearly ? '+' : '') + formatRate(snapshot.perSec));
       renderTaiwan();
-      const basicMonthly = 25000;
       const passiveMonthly = state.passive / 12;
       const coverPct = (passiveMonthly / basicMonthly) * 100;
       setText($('passiveCoverPct'), `${coverPct.toLocaleString('zh-TW',{maximumFractionDigits:1})}%`);
@@ -3448,7 +3485,7 @@
 
     function loadFortune() {
       try {
-        const saved = JSON.parse(localStorage.getItem(fortuneStore));
+        const saved = JSON.parse(appStorage().getItem(fortuneStore));
         const valid = n => Number.isInteger(n) && n >= 0 && n < FORTUNES.length;
         if (saved?.size === originalTipCount && valid(saved.index) && saved.index < originalTipCount
           && saved.day === new Date().toDateString()) {
@@ -3480,7 +3517,7 @@
 
     function saveFortune() {
       try {
-        localStorage.setItem(fortuneStore, JSON.stringify({
+        appStorage().setItem(fortuneStore, JSON.stringify({
           size: FORTUNES.length, day: new Date().toDateString(), index: fortuneIndex, deck: fortuneDeck
         }));
       } catch { /* 繼續使用記憶體中的籤序 */ }
@@ -5602,7 +5639,7 @@
         basin.classList.remove('celebrating');
       }
       if (name === 'fountain' && concealed) boom.classList.remove('show');
-      try { localStorage.setItem('moneyClock.tab', name); } catch (err) { /* 記不住分頁也沒關係 */ }
+      try { appStorage().setItem('moneyClock.tab', name); } catch (err) { /* 記不住分頁也沒關係 */ }
       if (name === 'fountain') {
         requestAnimationFrame(() => {
           resizeCanvas(fountainCanvas, fountainCtx);
@@ -5831,10 +5868,13 @@
     }
 
     function init() {
+      if (!isGuidePreview || location.protocol!=='file:') {
+        document.querySelectorAll('[data-dialog-focus]').forEach(el=>{ el.autofocus=true; });
+      }
       loadState();
       bindCopy();
       latest = compute();
-      bindInstall();
+      if (!isGuidePreview) bindInstall();
       const summaries = $('summaries');
       const pages = [...document.querySelectorAll('.pages button')];
       pages.forEach((btn,index) => btn.addEventListener('click', () => selectSummary(index)));
@@ -6035,7 +6075,7 @@
       bindTabs();
       let startTab = 'fountain';
       try {
-        const savedTab = localStorage.getItem('moneyClock.tab');
+        const savedTab = appStorage().getItem('moneyClock.tab');
         if (savedTab && document.getElementById(`view-${savedTab}`)) startTab = savedTab;
       } catch (err) { /* 用預設分頁 */ }
       showTab(startTab);
@@ -6044,7 +6084,30 @@
       updateMotion();
     }
 
-    init();
+    function startPreview(event) {
+      // Local files have an opaque window origin even when location.origin is "file://".
+      if (event.source !== window.parent || event.origin !== window.origin || event.data?.type !== 'money-guide') return;
+      window.removeEventListener('message',startPreview);
+      const { sample, language, tab, scene } = event.data;
+      if (supportedLanguages.includes(language)) locale=language;
+      for (const key of ['active','passive','netWorth','wish']) {
+        if (Number.isFinite(sample[key])) previewStore.setItem(STORE[key],sample[key]);
+      }
+      if (sample.wish>0) {
+        previewStore.setItem(STORE.wishName,tr('自訂願望'));
+        previewStore.setItem(STORE.customWish,'1');
+      }
+      if (sample.budget>0 && Number.isFinite(sample.budget)) basicMonthly=sample.budget;
+      if (sceneIds.includes(scene)) previewStore.setItem(STORE.scene,scene);
+      previewStore.setItem(STORE.sound,'0');
+      previewStore.setItem('moneyClock.tab',tab);
+      $('guideLink').remove();
+      $('installApp').hidden=true;
+      $('storageNotice').textContent='試用中，關閉後不保留';
+      init();
+    }
+    if (isGuidePreview) window.addEventListener('message',startPreview);
+    else init();
   </script>
 </body>
 </html>
